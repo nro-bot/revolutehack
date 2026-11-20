@@ -20,7 +20,26 @@ git clone https://github.com/Seeed-Projects/reBot-DevArm-Grasp.git rebot_grasp
 cd rebot_grasp
 uv venv --python 3.10
 source .venv/bin/activate
-uv pip install "numpy<2.0" "scipy>=1.10" "pin==3.9.0" "matplotlib>=3.10.0" "pyyaml>=6.0"
+```
+
+```bash
+uv pip install "numpy<2.0"
+```
+
+```bash
+uv pip install "scipy>=1.10"
+```
+
+```bash
+uv pip install "pin==3.9.0"
+```
+
+```bash
+uv pip install "matplotlib>=3.10.0"
+```
+
+```bash
+uv pip install "pyyaml>=6.0"
 ```
 
 Pinocchio is published on PyPI as `pin`. Then PyTorch, with the CUDA build if you have an NVIDIA GPU:
