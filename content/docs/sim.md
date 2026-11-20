@@ -10,8 +10,6 @@ Standalone Linux build, about 13 GB, from the [latest release](https://docs.isaa
 
 - Isaac Sim 6.2.0: [x86_64](https://downloads.isaacsim.nvidia.com/isaac-sim-standalone-6.2.0-linux-x86_64.zip), [aarch64](https://downloads.isaacsim.nvidia.com/isaac-sim-standalone-6.2.0-linux-aarch64.zip)
 
-Then, following NVIDIA's [install guide](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/quick-install.html):
-
 ```bash
 unzip isaac-sim-standalone-6.2.0-linux-x86_64.zip -d ~/isaacsim
 cd ~/isaacsim
