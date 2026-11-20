@@ -6,7 +6,12 @@ Needs an NVIDIA RTX GPU with at least 12 GB of VRAM, Isaac Sim 6.1, and the cali
 
 ## 1. Isaac Sim
 
-[Download](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/download.html#isaac-sim-latest-release) the standalone Linux build, following NVIDIA's [install guide](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/quick-install.html), then:
+Download the standalone Linux build. Seeed's project is tested with 6.1; the 6.2 build is the [latest release](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/download.html#isaac-sim-latest-release). Each is about 13 GB.
+
+- [Isaac Sim 6.1.0, Linux x86_64](https://downloads.isaacsim.nvidia.com/isaac-sim-standalone-6.1.0-linux-x86_64.zip)
+- [Isaac Sim 6.2.0, Linux x86_64](https://downloads.isaacsim.nvidia.com/isaac-sim-standalone-6.2.0-linux-x86_64.zip)
+
+Then, following NVIDIA's [install guide](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/quick-install.html):
 
 ```bash
 unzip isaac-sim-standalone-6.1.0-linux-x86_64.zip -d ~/isaacsim
