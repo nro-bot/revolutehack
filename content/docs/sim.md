@@ -1,8 +1,9 @@
 # Sim to Real
 
-Teleoperate a simulated reBot Arm in Isaac Sim, record a dataset, train on it. From Seeed's [rebot-arm-dli-isaacsim](https://github.com/Seeed-Projects/rebot-arm-dli-isaacsim) project and [wiki guide](https://wiki.seeedstudio.com/rebot_arm_b601_rs_isaacsim/).
+Teleoperate a simulated reBot Arm in Isaac Sim, record a dataset, train on it.
 
-Needs an NVIDIA RTX GPU with 12 GB VRAM, Isaac Sim 6.2, and the calibrated leader arm.
+- Source: [rebot-arm-dli-isaacsim](https://github.com/Seeed-Projects/rebot-arm-dli-isaacsim), [wiki guide](https://wiki.seeedstudio.com/rebot_arm_b601_rs_isaacsim/)
+- Needs: NVIDIA RTX GPU with 12 GB VRAM, Isaac Sim 6.2, calibrated leader arm
 
 ## 1. Isaac Sim
 
