@@ -6,8 +6,6 @@ Needs an NVIDIA RTX GPU with 12 GB VRAM, Isaac Sim 6.2, and the calibrated leade
 
 ## 1. Isaac Sim
 
-Standalone Linux build, about 13 GB, from the [latest release](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/download.html#isaac-sim-latest-release).
-
 - Isaac Sim 6.2.0: [x86_64](https://downloads.isaacsim.nvidia.com/isaac-sim-standalone-6.2.0-linux-x86_64.zip), [aarch64](https://downloads.isaacsim.nvidia.com/isaac-sim-standalone-6.2.0-linux-aarch64.zip)
 
 ```bash
