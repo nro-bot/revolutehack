@@ -13,10 +13,10 @@ layout: previous
 nav: previous           # highlights Events in the bottom bar
 back: "previous/"       # where the back button leads
 title: "Revolute v1.11"
-description: "Revolute Hackathon v1.11, the Buildathon aka Thanksgivathon: Nov. 20–21, 2026 at FabLab Kendall, Cambridge. Entries, agenda and photos."
+description: "Revolute Hackathon v1.11, the Thanksgivathon: Nov. 20–21, 2026 at FabLab Kendall, Cambridge. Entries, agenda and photos."
 
 # The header above the tabs.
-sub: "Buildathon aka Thanksgivathon"
+sub: "Thanksgivathon"
 dates: "Nov. 20–21, 2026 · FabLab Kendall, Cambridge"
 
 # ---- Entries ----------------------------------------------------------------
@@ -53,7 +53,7 @@ facts:
       url: https://www.google.com/maps/search/?api=1&query=FabLab+Kendall%2C+325+Main+St%2C+Cambridge%2C+MA+02142
       apple_url: https://maps.apple.com/?q=FabLab+Kendall&address=325+Main+St%2C+Cambridge%2C+MA+02142
   - label: Theme
-    value: Buildathon aka Thanksgivathon
+    value: Thanksgivathon
     wide: true
 
 thanks: []

@@ -14,10 +14,10 @@ path: "previous/v1.11/index.html"
 back: "v1.11/"          # where the back button leads
 past: true              # no Register button; the photo is just a photo
 title: "Thanksgivathon 2026"
-description: "Revolute v1.11, the Buildathon aka Thanksgivathon: Boston's robotics and physical AI hackathon, Nov. 20–21, 2026. The event page, with the tutorial, hardware and agenda."
+description: "Revolute v1.11, the Thanksgivathon: Boston's robotics and physical AI hackathon, Nov. 20–21, 2026. The event page, with the tutorial, hardware and agenda."
 
 # ---- Overview ---------------------------------------------------------------
-kicker: "Revolute v1.11 · Buildathon aka Thanksgivathon"
+kicker: "Revolute v1.11 · Thanksgivathon"
 photo:
   src: "app/overview.jpg"            # a file in content/images/
   alt: "A hacker leans in close to adjust a robot arm"
@@ -40,7 +40,7 @@ facts:
       url: "https://www.google.com/maps/search/?api=1&query=FabLab+Kendall%2C+325+Main+St%2C+Cambridge%2C+MA+02142"
       apple_url: "https://maps.apple.com/?q=FabLab+Kendall&address=325+Main+St%2C+Cambridge%2C+MA+02142"
   - label: "Theme"
-    value: "Buildathon aka Thanksgivathon"
+    value: "Thanksgivathon"
     wide: true
 
 # ---- Hardware ---------------------------------------------------------------
