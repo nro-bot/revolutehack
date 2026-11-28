@@ -44,7 +44,7 @@ register:
 # `icon` is one of the drawings in theme/templates/app_macros.html.
 nav:
   - { id: upcoming,  label: "Upcoming",  path: "",           icon: cal }
-  - { id: previous,  label: "Previous",  path: "previous/",  icon: cup }
+  - { id: previous,  label: "Events",    path: "previous/",  icon: cup }
   - { id: gallery,   label: "Gallery",   path: "gallery/",   icon: pic }
   - { id: community, label: "Community", path: "community/", icon: ppl }
 
