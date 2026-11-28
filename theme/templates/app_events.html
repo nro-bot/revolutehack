@@ -2,9 +2,11 @@
 {# The past hackathons: one card each, newest first. Content: content/data/previous.yaml. #}
 {% block main %}
 <div class="sheet">
-  {{ ui.subnav([]) }}
   <header class="evhead">
-    <h1>{{ page.title|e }}</h1>
+    <a class="backb sq" href="{{ SITEURL }}/{{ page.back or '' }}" data-back aria-label="Back">{{ ui.icon('left') }}</a>
+    <div>
+      <h1>{{ page.title|e }}</h1>
+    </div>
   </header>
   <div class="wall evwall">
     {% for ev in page.events %}

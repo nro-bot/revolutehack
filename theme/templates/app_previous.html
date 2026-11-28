@@ -4,10 +4,12 @@
    content/data/_projects.yaml. #}
 {% block main %}
 <div class="sheet panels">
-  {{ ui.subnav([]) }}
   <header class="evhead">
-    <h1>{{ page.title|e }}</h1>
-    <p>{{ page.sub|e }}{% if page.dates %} · {{ page.dates|e }}{% endif %}</p>
+    <a class="backb sq" href="{{ SITEURL }}/{{ page.back or '' }}" data-back aria-label="Back">{{ ui.icon('left') }}</a>
+    <div>
+      <h1>{{ page.title|e }}</h1>
+      <p>{{ page.sub|e }}{% if page.dates %} · {{ page.dates|e }}{% endif %}</p>
+    </div>
   </header>
   {{ ui.tabrow([('entries', 'Entries'), ('agenda', 'Agenda'), ('photos', 'Photos'), ('about', 'About')]) }}
 

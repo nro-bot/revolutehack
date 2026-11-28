@@ -349,10 +349,17 @@ textarea {
   }
 }
 
-/* An event's page: its name above the tabs. */
+/* An event's page: the back button and the event's name, above the tabs. */
 .evhead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: max(14px, env(safe-area-inset-top, 0px));
+}
+.evhead > div {
   display: grid;
   gap: 4px;
+  min-width: 0;
 }
 .evhead h1 {
   font: 400 clamp(32px, 9vw, 44px) / 0.95 var(--f-mast);
