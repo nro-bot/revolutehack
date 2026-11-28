@@ -349,6 +349,12 @@ textarea {
   }
 }
 
+/* The Previous page's kicker names v1.08: hidden on the Events tab, which is
+   the one showing with no address and with #events. */
+.panels:not(:has(.panel:target, .panel :target)):has(#events) .pagekick,
+.panels:has(#events:target) .pagekick {
+  display: none;
+}
 .pagekick {
   font: 700 13px/1.3 var(--f-type);
   text-transform: uppercase;

@@ -3,8 +3,24 @@
    entries from content/data/_projects.yaml. #}
 {% block main %}
 <div class="sheet panels">
-  {{ ui.subnav([('entries', 'Entries'), ('agenda', 'Agenda'), ('photos', 'Photos'), ('about', 'About')]) }}
+  {{ ui.subnav([('events', 'Events'), ('entries', 'Entries'), ('agenda', 'Agenda'), ('photos', 'Photos'), ('about', 'About')]) }}
   <h1 class="pagekick">{{ (page.kicker or page.title)|e }}</h1>
+
+  <section class="panel" id="events" aria-label="Past events">
+    <div class="wall evwall">
+      {% for ev in page.events %}
+      <a class="win evcard" href="{{ ev.url if ev.url.startswith('#') else SITEURL ~ ev.url }}">
+        <span class="media"><img src="{{ SITEURL }}/images/{{ ev.thumb }}" alt="{{ ev.alt|e }}" loading="lazy" decoding="async"></span>
+        <span class="body">
+          <span class="win-name">{{ ev.title|e }}</span>
+          <span class="team">{{ ev.sub|e }}</span>
+          <span class="tag">{{ ev.when|e }} · {{ ev.where|e }}</span>
+          <span class="go">{{ ev.action|e }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
 
   <section class="panel" id="entries" aria-label="All entries">
     <div class="wall">

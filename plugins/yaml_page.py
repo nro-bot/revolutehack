@@ -344,6 +344,13 @@ class YamlPageGenerator(Generator):
             files = (data.get("tracks") or {}).get("files") or []
             data["tracks_data"] = [t for t in (self._read_doc(tracks_dir, str(f), "page.yaml") for f in files) if t]
         elif layout == "previous":
+            # The event cards: each photo gets a thumbnail, made at build time.
+            for event in data.get("events") or []:
+                if event.get("photo"):
+                    src = os.path.join(self.path, "images", event["photo"])
+                    stem = re.sub(r"[^A-Za-z0-9_-]+", "-", os.path.splitext(os.path.basename(event["photo"]))[0]).strip("-")
+                    event["thumb"] = f"events/thumb/{stem}.jpg"
+                    self.gallery_jobs.append((src, event["thumb"], THUMB_MAX_PX))
             photos = data.get("photos") or {}
             if photos.get("folder"):
                 items = [i for i in self._collect_gallery(photos["folder"], photos) if i["kind"] == "photo"]
