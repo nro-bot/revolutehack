@@ -2,7 +2,7 @@
 #  Revolute: hackathon entries (content/data/_projects.yaml)
 # =============================================================================
 #  One block per project. Each appears under Entries on
-#  /previous/ and gets its own page at /projects/<slug>/.
+#  /v1.08/ and gets its own page at /projects/<slug>/.
 #
 #  Media for a project lives in content/images/projects/<slug>/:
 #     poster.jpg    required. A still frame, about 960 px wide.

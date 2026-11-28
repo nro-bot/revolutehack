@@ -47,7 +47,16 @@
    `tabs` is a list of (id, label). Each id is the id of a panel on the page. #}
 {% macro subnav(tabs, label='Sections', class_name='') %}
 <nav class="subnav{% if class_name %} {{ class_name }}{% endif %}" aria-label="{{ label }}">
-  <a class="backb sq" href="{{ SITEURL }}/" data-back aria-label="Back">{{ icon('left') }}</a>
+  <a class="backb sq" href="{{ SITEURL }}/{{ page.back or '' }}" data-back aria-label="Back">{{ icon('left') }}</a>
+  {% for id, text in tabs %}
+  <a class="chip" href="#{{ id }}"{% if loop.first %} aria-current="true"{% endif %}>{{ text|e }}</a>
+  {% endfor %}
+</nav>
+{% endmacro %}
+
+{# A row of tabs on its own, under a heading, with no back button. #}
+{% macro tabrow(tabs, label='Sections') %}
+<nav class="subnav tabrow" aria-label="{{ label }}">
   {% for id, text in tabs %}
   <a class="chip" href="#{{ id }}"{% if loop.first %} aria-current="true"{% endif %}>{{ text|e }}</a>
   {% endfor %}

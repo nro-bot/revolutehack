@@ -9,7 +9,8 @@
 # =============================================================================
 
 layout: upcoming
-nav: previous           # highlights Previous in the bottom bar
+nav: previous           # highlights Events in the bottom bar
+back: "previous/"       # where the back button leads
 past: true              # no Register button; the photo is just a photo
 title: "Thanksgivathon 2026"
 description: "Revolute v1.11, the Buildathon aka Thanksgivathon: Boston's robotics and physical AI hackathon, Nov. 20–21, 2026. The event page, with the tutorial, hardware and agenda."

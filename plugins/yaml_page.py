@@ -43,7 +43,7 @@ VIDEO_EXTS = {".mp4", ".mov", ".webm", ".m4v"}
 WEB_MAX_PX = 1800  # longest side of the popup copy of a gallery photo
 THUMB_MAX_PX = 640  # longest side of the grid thumbnail
 GITHUB_FILE_LIMIT = 100 * 1024 * 1024
-APP_LAYOUTS = {"upcoming", "previous", "gallery", "community", "sponsorship"}
+APP_LAYOUTS = {"upcoming", "events", "previous", "gallery", "community", "sponsorship"}
 # GitHub-style alerts in the tutorial files: "> [!CAUTION]" and so on.
 ALERT = re.compile(r"^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*\n((?:>.*\n?)*)", re.M)
 
@@ -343,7 +343,7 @@ class YamlPageGenerator(Generator):
             tracks_dir = os.path.join(self.path, "tracks")
             files = (data.get("tracks") or {}).get("files") or []
             data["tracks_data"] = [t for t in (self._read_doc(tracks_dir, str(f), "page.yaml") for f in files) if t]
-        elif layout == "previous":
+        elif layout == "events":
             # The event cards: each photo gets a thumbnail, made at build time.
             for event in data.get("events") or []:
                 if event.get("photo"):
@@ -351,6 +351,7 @@ class YamlPageGenerator(Generator):
                     stem = re.sub(r"[^A-Za-z0-9_-]+", "-", os.path.splitext(os.path.basename(event["photo"]))[0]).strip("-")
                     event["thumb"] = f"previous/thumb/{stem}.jpg"
                     self.gallery_jobs.append((src, event["thumb"], THUMB_MAX_PX))
+        elif layout == "previous":
             photos = data.get("photos") or {}
             if photos.get("folder"):
                 items = [i for i in self._collect_gallery(photos["folder"], photos) if i["kind"] == "photo"]

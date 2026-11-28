@@ -31,7 +31,9 @@ page with its own address.
 |---------------------------------|----------------------|------------|
 | `content/data/page.yaml`        | `/`                  | The upcoming hackathon: Overview, Tutorial, Hardware, Agenda |
 | `content/data/_tutorial.yaml`   | `/#tutorial`         | The Tutorial tab: the order of the steps, which are Markdown files in `content/docs/` |
-| `content/data/previous.yaml`    | `/previous/`         | The last hackathon: Entries, Agenda, Photos, About          |
+| `content/data/previous.yaml`    | `/previous/`         | Events: a card per past hackathon                           |
+| `content/data/v1.08.yaml`       | `/v1.08/`            | Revolute v1.08: Entries, Agenda, Photos, About              |
+| `content/data/v1.11.yaml`       | `/v1.11/`            | Revolute v1.11: the event page as it was                    |
 | `content/data/gallery.yaml`     | `/gallery/`          | Every photo and video, filtered by All, Photos, Videos |
 | `content/data/community.yaml`   | `/community/`        | Social, Events, Affiliates, Team |
 | `content/data/_projects.yaml`   | `/projects/<slug>/`  | One page per hackathon entry |
@@ -46,7 +48,7 @@ A file with a `layout:` line is an app page. The older pages below have no
 
 `content/previous/<version>/` holds each past hackathon's own event site,
 kept as it was and copied through as is, not built from YAML. It is served at
-`/previous/<version>/` and linked from the Links list on `/previous/`.
+`/previous/<version>/` and linked from the Links list on `/v1.08/`.
 `v1.08/` is the first hand-written site; its photos come from
 `content/images/`. When a hackathon ends, put its site in a new folder here
 (such as `v1.11/`).
