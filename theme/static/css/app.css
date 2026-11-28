@@ -857,6 +857,10 @@ textarea {
       gap: 0;
       padding-bottom: 0;
     }
+    /* No tab bar (the coming-soon homepage): the card gets the whole height. */
+    .sheet.fit:not(:has(.subnav)) {
+      grid-template-rows: minmax(0, 1fr);
+    }
     .fit .one {
       grid-template-rows: auto minmax(0, 1fr);
       overflow: clip;

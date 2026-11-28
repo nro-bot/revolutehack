@@ -59,7 +59,6 @@
     {% for n in site.nav %}
     <a class="tab" href="{{ SITEURL }}/{{ n.path }}"{% if n.id == current %} aria-current="page"{% endif %}>{{ ui.icon(n.icon) }}<span>{{ n.label|e }}</span></a>
     {% endfor %}
-    {{ ui.register('reg') }}
   </nav>
 </div>
 
