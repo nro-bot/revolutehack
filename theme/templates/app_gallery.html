@@ -8,7 +8,18 @@
   <span class="anchor" id="all"></span><span class="anchor" id="photos"></span><span class="anchor" id="videos"></span>
   {% for t in page.tags %}<span class="anchor" id="{{ t.slug }}"></span>{% endfor %}
   {% if page.tags %}<style>{% for t in page.tags %}.gal:has(#{{ t.slug }}:target) .tile:not([data-tag="{{ t.slug }}"]) { display: none; }{% endfor %}</style>{% endif %}
-  {{ ui.subnav(page.filters, 'Filter', 'g-nav') }}
+  <nav class="subnav g-nav" aria-label="Filter">
+    <a class="backb sq" href="{{ SITEURL }}/" data-back aria-label="Back">{{ ui.icon('left') }}</a>
+    {% for id, text in page.kinds %}
+    <a class="chip" href="#{{ id }}"{% if loop.first %} aria-current="true"{% endif %}>{{ text|e }}</a>
+    {% endfor %}
+    {% if page.tags %}
+    <span class="sep" aria-hidden="true"></span>
+    {% for t in page.tags %}
+    <a class="chip" href="#{{ t.slug }}">{{ t.label|e }}</a>
+    {% endfor %}
+    {% endif %}
+  </nav>
   <h1 class="vh">{{ page.title|e }}</h1>
   <div class="grid">
     {% for it in page['items'] %}

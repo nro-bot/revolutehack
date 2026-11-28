@@ -1575,6 +1575,13 @@ textarea {
   padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
   border-bottom: 0;
 }
+/* The line between the kind filters and the event filters. */
+.g-nav .sep {
+  flex: none;
+  width: 3px;
+  height: 22px;
+  background: var(--ink);
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -1,8 +1,8 @@
 # =============================================================================
 #  Revolute: gallery (content/data/gallery.yaml)
 # =============================================================================
-#  Renders to /gallery/, with filters: All, Photos, Videos, then one per
-#  `tag` (the event an album is from), in the order the albums are listed.
+#  Renders to /gallery/, with filters: All, Photos, Videos, then after a
+#  divider one per `tag` (the event an album is from), in album order.
 #
 #  Each album is a folder in content/images/. Everything in the folder is
 #  shown, sorted by filename. To add media, drop files into the folder.
@@ -15,6 +15,7 @@
 #
 #  Per album, all optional:
 #     tag      the event, as a filter at the top: "v1.08", "v1.11", ...
+#              An album without one shows under All, Photos and Videos only.
 #     credit   shown under every item in the album
 #     alt      description used for items that have no caption
 #     first    items to move to the front, by any part of their filename
@@ -54,7 +55,6 @@ albums:
       C0054:    { caption: "Clip from Revolute Hackathon v1.08", duration: "1:25" }
 
   - folder: arms
-    tag: "Arms"
     alt: "Robot arms on the bench"
     meta:
       arm-over-berries:    { caption: "A robot arm set up over bowls of berries" }

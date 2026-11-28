@@ -375,7 +375,7 @@ class YamlPageGenerator(Generator):
                     items.append(item)
             data["items"] = items
             data["tags"] = tags
-            data["filters"] = [("all", "All"), ("photos", "Photos"), ("videos", "Videos")] + [(t["slug"], t["label"]) for t in tags]
+            data["kinds"] = [("all", "All"), ("photos", "Photos"), ("videos", "Videos")]
         elif layout == "community":
             for person in (data.get("team") or {}).get("people") or []:
                 parts = person["name"].split()
