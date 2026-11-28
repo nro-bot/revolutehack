@@ -1,46 +1,32 @@
 # =============================================================================
-#  Revolute homepage: the upcoming hackathon (content/data/page.yaml)
+#  Revolute: the homepage (content/data/page.yaml)
 # =============================================================================
-#  Renders to /. The page is one card per tab: Overview, Tutorial, Hardware,
-#  Agenda. Each card is sized to fit one screen, so keep them short. The
-#  Tutorial tab comes from _tutorial.yaml and content/docs/.
-#
-#  The "Register" button is set once for the whole site, in _site.yaml.
+#  The next hackathon is not announced yet, so the page is a "coming soon"
+#  card: `coming_soon: true` leaves only the Overview, with these facts and a
+#  button to the previous events. When the next event is set, copy
+#  v1.11.yaml over this file (dropping `nav:` and `past:`) and fill it in.
+#  The Tutorial tab comes from _tutorial.yaml and content/docs/.
 # =============================================================================
 
 layout: upcoming
-title: "Thanksgivathon 2026"
-description: "Revolute's next robotics and physical AI hackathon in Boston, Nov. 20–21, 2026. Real robot arms, small teams, one weekend."
+coming_soon: true
+title: "Coming soon"
+description: "Revolute's next robotics and physical AI hackathon in Boston. Dates and theme to be announced."
 
-# ---- Overview ---------------------------------------------------------------
 kicker: "Next up"
 photo:
   src: "app/overview.jpg"            # a file in content/images/
   alt: "A hacker leans in close to adjust a robot arm"
 
-# Fact tiles under the title. `wide: true` gives a tile the full row on a
-# phone. A tile with a `map:` block opens a map in a popup.
 facts:
   - label: "When"
-    value: "Nov. 20–21, 2026"
+    value: "TBA"
   - label: "Where"
-    value: "FabLab Kendall"
-    map:
-      title: "FabLab Kendall"
-      address: "325 Main St, Cambridge, MA 02142"
-      # The popup shows a Google map of this place. Under it is a link that
-      # opens the Maps app: Apple Maps on an iPhone or iPad (`apple_url`),
-      # Google Maps everywhere else (`url`). Apple Maps cannot be shown
-      # inside another site, so the map in the popup is always Google's.
-      embed: "https://www.google.com/maps?q=FabLab%20Kendall%2C%20325%20Main%20St%2C%20Cambridge%2C%20MA%2002142&z=16&output=embed"
-      url: "https://www.google.com/maps/search/?api=1&query=FabLab+Kendall%2C+325+Main+St%2C+Cambridge%2C+MA+02142"
-      apple_url: "https://maps.apple.com/?q=FabLab+Kendall&address=325+Main+St%2C+Cambridge%2C+MA+02142"
+    value: "TBA"
   - label: "Theme"
     value: "TBA"
     wide: true
 
-# ---- Hardware ---------------------------------------------------------------
-#  CARRIED OVER from the August 2026 hackathon. Confirm for this event.
 hardware:
   title: "What you get"
   # One tile each, with the maker's own product picture. Tapping a tile opens

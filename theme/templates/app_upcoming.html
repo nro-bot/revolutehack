@@ -6,21 +6,30 @@
    app.js moves between them; without it the pages stack under the list. #}
 {% block main %}
 <div class="sheet panels fit">
-  {{ ui.subnav([('overview', 'Overview'), ('tutorial', 'Tutorial'), ('hardware', 'Hardware'), ('agenda', 'Agenda')]) }}
+  {{ ui.subnav([('overview', 'Overview')] if page.coming_soon else [('overview', 'Overview'), ('tutorial', 'Tutorial'), ('hardware', 'Hardware'), ('agenda', 'Agenda')]) }}
   <div class="one">
     <div class="logo">{{ ui.mark() }}<b>{{ site.name|e }}</b><span class="tagline">{{ site.tagline|map('e')|join('<br>') }}</span></div>
 
     <section class="panel" id="overview" aria-label="Overview">
       <div class="card big lead">
+        {% if page.past or page.coming_soon %}
+        <div class="cmedia"><img src="{{ SITEURL }}/images/{{ page.photo.src }}" alt="{{ page.photo.alt|e }}" fetchpriority="high" decoding="async"></div>
+        {% else %}
         {# The photo opens the Register popup, like the button under it. #}
         <a class="cmedia" href="{{ site.register.url|e }}" target="_blank" rel="noopener" {{ ui.pop(site.register.title, site.register.about, site.register.embed, site.register.action) }}><img src="{{ SITEURL }}/images/{{ page.photo.src }}" alt="{{ page.photo.alt|e }}" fetchpriority="high" decoding="async"><span class="vh">{{ site.register.label|e }}</span></a>
+        {% endif %}
         {% if page.kicker %}<p class="kick">{{ page.kicker|e }}</p>{% endif %}
         <h1 class="ev">{{ page.title|e }}</h1>
         {{ ui.facts(page.facts) }}
+        {% if page.coming_soon %}
+        <a class="btn hi" href="{{ SITEURL }}/previous/">Previous events</a>
+        {% elif not page.past %}
         {{ ui.register('btn hi') }}
+        {% endif %}
       </div>
     </section>
 
+    {% if not page.coming_soon %}
     <section class="panel" id="tutorial" aria-label="Tutorials">
       <div class="card big tcard" id="tcard">
         <h2 class="ch">{{ tutorial.title|e }}</h2>
@@ -85,6 +94,7 @@
         {% endif %}
       </div>
     </section>
+    {% endif %}
 
   </div>
 </div>
