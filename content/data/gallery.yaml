@@ -1,7 +1,8 @@
 # =============================================================================
 #  Revolute: gallery (content/data/gallery.yaml)
 # =============================================================================
-#  Renders to /gallery/, with three filters: All, Photos, Videos.
+#  Renders to /gallery/, with filters: All, Photos, Videos, then one per
+#  `tag` (the event an album is from), in the order the albums are listed.
 #
 #  Each album is a folder in content/images/. Everything in the folder is
 #  shown, sorted by filename. To add media, drop files into the folder.
@@ -13,6 +14,7 @@
 #  pelicanconf.py.
 #
 #  Per album, all optional:
+#     tag      the event, as a filter at the top: "v1.08", "v1.11", ...
 #     credit   shown under every item in the album
 #     alt      description used for items that have no caption
 #     first    items to move to the front, by any part of their filename
@@ -28,6 +30,7 @@ description: "Photos and videos from Revolute hackathons and the robot arms on t
 
 albums:
   - folder: hackday
+    tag: "v1.08"
     credit: "Photo: James R Desmond"
     alt: "Revolute Hackathon v1.08"
     first: [DSC02691]
@@ -51,6 +54,7 @@ albums:
       C0054:    { caption: "Clip from Revolute Hackathon v1.08", duration: "1:25" }
 
   - folder: arms
+    tag: "Arms"
     alt: "Robot arms on the bench"
     meta:
       arm-over-berries:    { caption: "A robot arm set up over bowls of berries" }

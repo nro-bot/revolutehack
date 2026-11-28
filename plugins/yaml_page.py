@@ -349,7 +349,7 @@ class YamlPageGenerator(Generator):
                 if event.get("photo"):
                     src = os.path.join(self.path, "images", event["photo"])
                     stem = re.sub(r"[^A-Za-z0-9_-]+", "-", os.path.splitext(os.path.basename(event["photo"]))[0]).strip("-")
-                    event["thumb"] = f"events/thumb/{stem}.jpg"
+                    event["thumb"] = f"previous/thumb/{stem}.jpg"
                     self.gallery_jobs.append((src, event["thumb"], THUMB_MAX_PX))
             photos = data.get("photos") or {}
             if photos.get("folder"):
@@ -360,9 +360,18 @@ class YamlPageGenerator(Generator):
                 data["photo_items"] = items[: photos.get("count", 8)]
         elif layout == "gallery":
             items = []
+            tags = []
             for album in data.get("albums") or []:
-                items += self._collect_gallery(album["folder"], album)
+                tag = album.get("tag")
+                slug = re.sub(r"[^a-z0-9]+", "-", str(tag).lower()).strip("-") if tag else ""
+                if tag and slug not in [t["slug"] for t in tags]:
+                    tags.append({"slug": slug, "label": tag})
+                for item in self._collect_gallery(album["folder"], album):
+                    item["tag"] = slug
+                    items.append(item)
             data["items"] = items
+            data["tags"] = tags
+            data["filters"] = [("all", "All"), ("photos", "Photos"), ("videos", "Videos")] + [(t["slug"], t["label"]) for t in tags]
         elif layout == "community":
             for person in (data.get("team") or {}).get("people") or []:
                 parts = person["name"].split()
