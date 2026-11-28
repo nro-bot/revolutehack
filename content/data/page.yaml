@@ -21,7 +21,13 @@ facts:
   - label: "When"
     value: "TBA"
   - label: "Where"
-    value: "TBA"
+    value: "FabHub Kendall"
+    map:
+      title: "FabHub Kendall"
+      address: "325 Main St, Cambridge, MA 02142"
+      embed: "https://www.google.com/maps?q=FabLab%20Kendall%2C%20325%20Main%20St%2C%20Cambridge%2C%20MA%2002142&z=16&output=embed"
+      url: "https://www.google.com/maps/search/?api=1&query=FabLab+Kendall%2C+325+Main+St%2C+Cambridge%2C+MA+02142"
+      apple_url: "https://maps.apple.com/?q=FabLab+Kendall&address=325+Main+St%2C+Cambridge%2C+MA+02142"
   - label: "Theme"
     value: "TBA"
     wide: true
