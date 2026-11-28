@@ -3,7 +3,7 @@
    The shell every app page shares: head, the page itself, the social icons,
    the bottom bar, and the two popups. Pages fill in `main`.
    ============================================================================= #}
-{% set path = '' if page.is_home else page.slug ~ '/' %}
+{% set path = page.url_path if page.url_path is defined else ('' if page.is_home else page.slug ~ '/') %}
 {% set current = page.nav or ('previous' if page.layout == 'project' else page.layout) %}
 {% set full_title = (site.name ~ ' · ' ~ page.title) if page.is_home else (page.title ~ ' · ' ~ site.name) %}
 {% set share_image = page.og_image or 'app/overview.jpg' %}

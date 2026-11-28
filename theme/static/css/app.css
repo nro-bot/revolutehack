@@ -363,6 +363,13 @@ textarea {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+/* A tab with nothing in it yet. */
+.soon {
+  padding: 18px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--mute);
+}
 /* The tabs under it: the subnav's chips, but in the flow, not stuck to the top. */
 .subnav.tabrow {
   position: static;

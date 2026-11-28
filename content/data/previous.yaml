@@ -18,7 +18,6 @@ events:
     photo: "app/overview.jpg"
     alt: "A hacker leans in close to adjust a robot arm"
     url: "/v1.11/"
-    action: "Event page"
   - title: "Revolute v1.08"
     sub: "Cooking with robot arms"
     when: "Aug. 1–2, 2026"
@@ -26,4 +25,3 @@ events:
     photo: "hackday/2026-08-02_16-54-21-DSC02691.jpg"
     alt: "Everyone at Revolute Hackathon v1.08 in one group photo"
     url: "/v1.08/"
-    action: "Entries, agenda, photos"

@@ -82,7 +82,8 @@ class YamlPageGenerator(Generator):
         for slug, data in raw.items():
             data["slug"] = slug
             data["is_home"] = slug == "page"
-            output_name = "index.html" if data["is_home"] else f"{slug}/index.html"
+            output_name = data.get("path") or ("index.html" if data["is_home"] else f"{slug}/index.html")
+            data["url_path"] = output_name.removesuffix("index.html")
             layout = data.get("layout")
             if layout in APP_LAYOUTS:
                 self._prepare_app_page(data, raw)
@@ -352,6 +353,8 @@ class YamlPageGenerator(Generator):
                     event["thumb"] = f"previous/thumb/{stem}.jpg"
                     self.gallery_jobs.append((src, event["thumb"], THUMB_MAX_PX))
         elif layout == "previous":
+            # The entries, when _projects.yaml is this event's.
+            data["entries"] = self.projects.get("projects", []) if self.projects.get("event") == data.get("title") else []
             photos = data.get("photos") or {}
             if photos.get("folder"):
                 items = [i for i in self._collect_gallery(photos["folder"], photos) if i["kind"] == "photo"]

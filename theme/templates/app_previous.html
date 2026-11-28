@@ -12,9 +12,13 @@
   {{ ui.tabrow([('entries', 'Entries'), ('agenda', 'Agenda'), ('photos', 'Photos'), ('about', 'About')]) }}
 
   <section class="panel" id="entries" aria-label="All entries">
+    {% if page.entries %}
     <div class="wall">
-      {% for p in projects %}{{ ui.project_card(p) }}{% endfor %}
+      {% for p in page.entries %}{{ ui.project_card(p) }}{% endfor %}
     </div>
+    {% else %}
+    <p class="soon">{{ (page.entries_note or 'The entries are coming soon.')|e }}</p>
+    {% endif %}
   </section>
 
   <section class="panel" id="agenda" aria-label="Agenda">
@@ -22,16 +26,21 @@
   </section>
 
   <section class="panel" id="photos" aria-label="Photos">
+    {% if page.photo_items %}
     <div class="strip">
       {% for it in page.photo_items %}
       <a href="{{ SITEURL }}/images/{{ it.full }}" data-view="photo" data-group="strip" data-thumb="{{ SITEURL }}/images/{{ it.src }}" data-credit="{{ it.credit|e }}"><img src="{{ SITEURL }}/images/{{ it.src }}" alt="{{ it.alt|e }}" loading="lazy" decoding="async"></a>
       {% endfor %}
     </div>
     <div><a class="btn" href="{{ SITEURL }}/gallery/#photos">{{ (page.photos.gallery_label or 'Gallery')|e }}</a></div>
+    {% else %}
+    <p class="soon">{{ (page.photos.note or 'Photos are coming soon.')|e }}</p>
+    {% endif %}
   </section>
 
   <section class="panel" id="about" aria-label="About">
     {{ ui.facts(page.facts) }}
+    {% if page.thanks %}
     <section class="sec">
       <h2 class="lab">Thanks</h2>
       <dl class="thanks">
@@ -40,6 +49,7 @@
         {% endfor %}
       </dl>
     </section>
+    {% endif %}
     <section class="sec">
       <h2 class="lab">Links</h2>
       <ul class="linklist">
