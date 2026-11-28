@@ -935,10 +935,6 @@ textarea {
   height: 100%;
   object-fit: cover;
 }
-/* Cards are photocopies until they are pointed at or their clip plays. */
-.media img {
-  filter: grayscale(1) contrast(1.35);
-}
 .media video,
 .hero video {
   opacity: 0;
@@ -2443,12 +2439,6 @@ a.mini {
   }
   .backb.next:hover .icon {
     translate: 3px 0;
-  }
-  .win .media img {
-    transition: filter 0.2s ease-out;
-  }
-  .win:hover .media img {
-    filter: none;
   }
   .win:hover:not(:active) {
     translate: -1px -2px;
