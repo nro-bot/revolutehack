@@ -21,9 +21,7 @@
         {% if page.kicker %}<p class="kick">{{ page.kicker|e }}</p>{% endif %}
         <h1 class="ev">{{ page.title|e }}</h1>
         {{ ui.facts(page.facts) }}
-        {% if page.coming_soon %}
-        <a class="btn hi" href="{{ SITEURL }}/previous/">Events</a>
-        {% elif not page.past %}
+        {% if not page.past and not page.coming_soon %}
         {{ ui.register('btn hi') }}
         {% endif %}
       </div>

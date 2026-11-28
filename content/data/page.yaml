@@ -2,8 +2,7 @@
 #  Revolute: the homepage (content/data/page.yaml)
 # =============================================================================
 #  The next hackathon is not announced yet, so the page is a "coming soon"
-#  card: `coming_soon: true` leaves only the Overview, with these facts and a
-#  button to the previous events. When the next event is set, copy
+#  card: `coming_soon: true` leaves only the Overview, with these facts. When the next event is set, copy
 #  v1.11.yaml over this file (dropping `nav:` and `past:`) and fill it in.
 #  The Tutorial tab comes from _tutorial.yaml and content/docs/.
 # =============================================================================
