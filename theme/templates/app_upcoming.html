@@ -6,7 +6,9 @@
    app.js moves between them; without it the pages stack under the list. #}
 {% block main %}
 <div class="sheet panels fit">
-  {{ ui.subnav([('overview', 'Overview')] if page.coming_soon else [('overview', 'Overview'), ('tutorial', 'Tutorial'), ('hardware', 'Hardware'), ('agenda', 'Agenda')]) }}
+  {% if not page.coming_soon %}
+  {{ ui.subnav([('overview', 'Overview'), ('tutorial', 'Tutorial'), ('hardware', 'Hardware'), ('agenda', 'Agenda')]) }}
+  {% endif %}
   <div class="one">
     <div class="logo">{{ ui.mark() }}<b>{{ site.name|e }}</b><span class="tagline">{{ site.tagline|map('e')|join('<br>') }}</span></div>
 
