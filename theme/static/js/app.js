@@ -392,7 +392,7 @@ for (const button of $$('[data-copy]')) {
 // through a page's tabs first does not change where it goes. On the homepage
 // there is nowhere up to go, so it is dimmed.
 function syncBack() {
-  const onHome = document.body.classList.contains('page-upcoming');
+  const onHome = document.body.classList.contains('home');
   for (const back of $$('[data-back]')) back.setAttribute('aria-disabled', String(onHome));
 }
 

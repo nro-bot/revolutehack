@@ -358,7 +358,7 @@ class YamlPageGenerator(Generator):
             photos = data.get("photos") or {}
             if photos.get("folder"):
                 items = [i for i in self._collect_gallery(photos["folder"], photos) if i["kind"] == "photo"]
-                picks = photos.get("pick")
+                picks = [str(p) for p in photos.get("pick") or []]  # a bare number is a fragment too
                 if picks:
                     items = [next(i for i in items if p in i["name"]) for p in picks if any(p in i["name"] for i in items)]
                 data["photo_items"] = items[: photos.get("count", 8)]
@@ -375,7 +375,6 @@ class YamlPageGenerator(Generator):
                     items.append(item)
             data["items"] = items
             data["tags"] = tags
-            data["kinds"] = [("all", "All"), ("photos", "Photos"), ("videos", "Videos")]
         elif layout == "community":
             for person in (data.get("team") or {}).get("people") or []:
                 parts = person["name"].split()
@@ -478,7 +477,7 @@ class YamlPageGenerator(Generator):
           meta     {name fragment: {caption: ..., duration: ...}}
         """
         options = options or {}
-        meta = options.get("meta") or {}
+        meta = {str(k): v for k, v in (options.get("meta") or {}).items()}  # keys may be bare numbers
         src_dir = os.path.join(self.path, "images", folder)
         items = []
         for name in sorted(os.listdir(src_dir)):
@@ -516,7 +515,7 @@ class YamlPageGenerator(Generator):
                 self.gallery_jobs.append((src, item["video"], None))
             items.append(item)
 
-        first = options.get("first") or []
+        first = [str(f) for f in options.get("first") or []]
 
         def rank(item):
             for position, fragment in enumerate(first):

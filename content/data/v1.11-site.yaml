@@ -9,7 +9,7 @@
 # =============================================================================
 
 layout: upcoming
-nav: previous           # highlights Events in the bottom bar
+nav: events             # highlights Events in the bottom bar
 path: "previous/v1.11/index.html"
 back: "v1.11/"          # where the back button leads
 past: true              # no Register button; the photo is just a photo

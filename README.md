@@ -29,9 +29,9 @@ page with its own address.
 
 | File                            | URL                  | What it is |
 |---------------------------------|----------------------|------------|
-| `content/data/page.yaml`        | `/`                  | The upcoming hackathon: Overview, Tutorial, Hardware, Agenda |
 | `content/data/_tutorial.yaml`   | `/#tutorial`         | The Tutorial tab: the order of the steps, which are Markdown files in `content/docs/` |
-| `content/data/previous.yaml`    | `/previous/`         | Events: a card per past hackathon                           |
+| `content/data/page.yaml`        | `/`                  | Events: a card per hackathon (the homepage)                 |
+| `content/data/upcoming.yaml`    | `/upcoming/`         | The next hackathon, or a coming-soon card                   |
 | `content/data/v1.08.yaml`       | `/v1.08/`            | Revolute v1.08: Entries, Agenda, Photos, About              |
 | `content/data/v1.11.yaml`       | `/v1.11/`            | Revolute v1.11: Entries, Agenda, Photos, About              |
 | `content/data/v1.11-site.yaml`  | `/previous/v1.11/`   | Revolute v1.11: the event page as it was (`path:`)          |
@@ -61,7 +61,7 @@ the event's Luma page and `embed` to its "Embed Event Page" address (on Luma:
 the event's manage page, More, "Embed Registration Button"). Every Register
 button on the site follows.
 
-**Change the upcoming hackathon.** Edit `page.yaml`: `title`, the `facts`
+**Change the upcoming hackathon.** Edit `upcoming.yaml`: `title`, the `facts`
 tiles, `hardware`, `agenda`. Each tab's card is sized to fit one
 screen, so keep the lists short.
 
@@ -73,13 +73,13 @@ tab on the homepage, at `/#tutorial-<name>`. Code blocks get a Copy button and
 
 **Add a track.** Write it as a Markdown file in `content/tracks/` (its first
 heading is the track's name) and add the file's name under `tracks:` in
-`page.yaml`. It appears under the agenda on the homepage and unfolds when
+`upcoming.yaml`. It appears under the agenda on the Upcoming page and unfolds when
 tapped.
 
 **Add a hackathon entry.** Add a block to `_projects.yaml` and put its media
 in `content/images/projects/<slug>/`: `poster.jpg` (required) and
 `preview.mp4` (optional, a silent 6 to 8 second loop). The entry appears on
-`/previous/` and gets its own page.
+the event's page and gets its own page.
 
 **Add photos or videos to the gallery.** Drop them into an album folder in
 `content/images/`, such as `hackday/`. Photos are resized when the site is

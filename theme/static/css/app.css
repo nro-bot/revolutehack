@@ -1575,12 +1575,23 @@ textarea {
   padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
   border-bottom: 0;
 }
-/* The line between the kind filters and the event filters. */
-.g-nav .sep {
-  flex: none;
-  width: 3px;
-  height: 22px;
-  background: var(--ink);
+/* The gallery's filters: plain words with bars between. */
+.g-nav {
+  justify-content: flex-start;
+  gap: 0;
+}
+.g-nav .g-set {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 14px;
+}
+.g-nav .chip::before {
+  display: none;
+}
+.g-nav .bar {
+  color: var(--mute);
+  font: 700 12px/1 var(--f-type);
 }
 .grid {
   display: grid;
@@ -1614,11 +1625,6 @@ textarea {
 }
 .dur::before {
   content: "\25B6\FE0E\00A0";
-}
-/* The filters are links to #photos and #videos. */
-.gal:has(#photos:target) .tile[data-kind="video"],
-.gal:has(#videos:target) .tile[data-kind="photo"] {
-  display: none;
 }
 
 /* ---- 9. Community ---------------------------------------------------------- */

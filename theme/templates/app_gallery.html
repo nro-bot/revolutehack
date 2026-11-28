@@ -1,24 +1,21 @@
 {% extends "app_base.html" %}
-{# Every photo and video, with filters. Content: content/data/gallery.yaml.
-   The filters are plain links: the stylesheet hides the other kind when
-   #photos or #videos is the address's target, and the other events when an
-   album's tag is (one rule per tag, written below). #}
+{# Every photo and video, filtered by event. Content: content/data/gallery.yaml.
+   The filters are plain links to anchors here (#v1-08, ...), and the
+   stylesheet hides the other events' tiles when one is the address's target
+   (one rule per event, written below). #}
 {% block main %}
 <div class="gal">
-  <span class="anchor" id="all"></span><span class="anchor" id="photos"></span><span class="anchor" id="videos"></span>
+  <span class="anchor" id="all"></span>
   {% for t in page.tags %}<span class="anchor" id="{{ t.slug }}"></span>{% endfor %}
   {% if page.tags %}<style>{% for t in page.tags %}.gal:has(#{{ t.slug }}:target) .tile:not([data-tag="{{ t.slug }}"]) { display: none; }{% endfor %}</style>{% endif %}
-  <nav class="subnav g-nav" aria-label="Filter">
+  <nav class="subnav g-nav" aria-label="Event">
     <a class="backb sq" href="{{ SITEURL }}/" data-back aria-label="Back">{{ ui.icon('left') }}</a>
-    {% for id, text in page.kinds %}
-    <a class="chip" href="#{{ id }}"{% if loop.first %} aria-current="true"{% endif %}>{{ text|e }}</a>
-    {% endfor %}
-    {% if page.tags %}
-    <span class="sep" aria-hidden="true"></span>
-    {% for t in page.tags %}
-    <a class="chip" href="#{{ t.slug }}">{{ t.label|e }}</a>
-    {% endfor %}
-    {% endif %}
+    <span class="g-set">
+      <a class="chip" href="#all" aria-current="true">All</a>
+      {% for t in page.tags %}
+      <span class="bar" aria-hidden="true">|</span><a class="chip" href="#{{ t.slug }}">{{ t.label|e }}</a>
+      {% endfor %}
+    </span>
   </nav>
   <h1 class="vh">{{ page.title|e }}</h1>
   <div class="grid">

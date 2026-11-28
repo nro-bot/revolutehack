@@ -6,8 +6,8 @@
 <div class="sheet panels">
   <header class="evhead">
     <a class="backb sq" href="{{ SITEURL }}/{{ page.back or '' }}" data-back aria-label="Back">{{ ui.icon('left') }}</a>
-    {# The event's name opens its Luma page (the first link with an embed). #}
-    {% set luma = page.links|selectattr('embed')|first %}
+    {# The event's name opens its Luma page: `luma:`, or the first link with an embed. #}
+    {% set luma = page.luma or (page.links|selectattr('embed')|first) %}
     {% if luma %}
     <a class="evtitle" href="{{ luma.url|e }}" target="_blank" rel="noopener" {{ ui.pop(page.title, luma.note or '', luma.embed, luma.action or 'Open on Luma') }}>
       <h1>{{ page.title|e }}</h1>
@@ -43,7 +43,7 @@
       <a href="{{ SITEURL }}/images/{{ it.full }}" data-view="photo" data-group="strip" data-thumb="{{ SITEURL }}/images/{{ it.src }}" data-credit="{{ it.credit|e }}"><img src="{{ SITEURL }}/images/{{ it.src }}" alt="{{ it.alt|e }}" loading="lazy" decoding="async"></a>
       {% endfor %}
     </div>
-    <div><a class="btn" href="{{ SITEURL }}/gallery/#photos">{{ (page.photos.gallery_label or 'Gallery')|e }}</a></div>
+    <div><a class="btn" href="{{ SITEURL }}/gallery/#{{ (page.photos.tag or 'all')|lower|replace('.', '-') }}">{{ (page.photos.gallery_label or 'Gallery')|e }}</a></div>
     {% else %}
     <p class="soon">{{ (page.photos.note or 'Photos are coming soon.')|e }}</p>
     {% endif %}
@@ -61,6 +61,7 @@
       </dl>
     </section>
     {% endif %}
+    {% if page.links %}
     <section class="sec">
       <h2 class="lab">Links</h2>
       <ul class="linklist">
@@ -69,6 +70,7 @@
         {% endfor %}
       </ul>
     </section>
+    {% endif %}
   </section>
 </div>
 {% endblock %}

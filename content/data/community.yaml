@@ -30,6 +30,11 @@ events:
     title: "Revolute Thanksgivathon 2026"
     host: "Revolute, on Luma · Nov. 20–21"
     register: true
+  - date: 2026-11-12
+    title: "Board game night with the robotics community"
+    host: "Board Game Night Working Group, at Tutor Intelligence, Watertown · 6:30 PM"
+    url: "https://boardgamenightwg.com/boston/"
+    embed: "https://boardgamenightwg.com/boston/"
   - date: 2026-12-10
     title: "Addisu Taddese: Robotics in the Real World"
     host: "Boston Robot Hackers"
@@ -92,6 +97,11 @@ team:
       photo: "team/siddhi.jpg"
       url: "https://siddhimore.netlify.app/"
       bio: "Robotics Grad @ Northeastern. Building robots. Making art. Always creating :)"
+    - name: "Mark Robinson"
+      role: "Volunteer"
+      title: "Tutorial Tinkerer"
+      url: "https://www.linkedin.com/in/mialbro/"
+      bio: "Keeps the website and the LeRobot tutorials in shape, one robot arm at a time."
     - name: "Joseph Selvaraaj"
       role: "Volunteer"
       title: "Robotics Enthusiast"
