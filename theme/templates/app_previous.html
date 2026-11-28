@@ -6,10 +6,19 @@
 <div class="sheet panels">
   <header class="evhead">
     <a class="backb sq" href="{{ SITEURL }}/{{ page.back or '' }}" data-back aria-label="Back">{{ ui.icon('left') }}</a>
+    {# The event's name opens its Luma page (the first link with an embed). #}
+    {% set luma = page.links|selectattr('embed')|first %}
+    {% if luma %}
+    <a class="evtitle" href="{{ luma.url|e }}" target="_blank" rel="noopener" {{ ui.pop(page.title, luma.note or '', luma.embed, luma.action or 'Open on Luma') }}>
+      <h1>{{ page.title|e }}</h1>
+      <p>{{ page.sub|e }}{% if page.dates %} · {{ page.dates|e }}{% endif %}</p>
+    </a>
+    {% else %}
     <div>
       <h1>{{ page.title|e }}</h1>
       <p>{{ page.sub|e }}{% if page.dates %} · {{ page.dates|e }}{% endif %}</p>
     </div>
+    {% endif %}
   </header>
   {{ ui.tabrow([('entries', 'Entries'), ('agenda', 'Agenda'), ('photos', 'Photos'), ('about', 'About')]) }}
 
