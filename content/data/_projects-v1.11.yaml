@@ -17,7 +17,7 @@ projects:
   - slug: v1-11-entry-1
     name: "Entry #1"
     tagline: "A demo from the Thanksgivathon."
-    team: ["TBA"]
+    team: ["Raj Harshit Srirangam"]
     alt: "A demo from Revolute v1.11"
     youtube: "GvLPlpm_ods"
     github: "https://github.com/orgs/Revolute-Hackathon"
