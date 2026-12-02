@@ -772,6 +772,10 @@ textarea {
   height: 100%;
   object-fit: cover;
 }
+/* A poster rather than a photo: shown whole, on the colour the page sets. */
+.cmedia img.contain {
+  object-fit: contain;
+}
 
 .chrow {
   justify-self: stretch;

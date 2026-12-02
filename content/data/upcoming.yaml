@@ -19,6 +19,8 @@ kicker: "Next up"
 photo:
   src: "app/workshop-3.jpg"          # a file in content/images/
   alt: "A blue print of a reBot arm on black: Dec. 4, Fab Hub Kendall"
+  fit: contain                       # show the whole picture; a photo is cropped to fill instead
+  bg: "#2b2b2b"                      # the colour around it
 
 facts:
   - label: "When"
