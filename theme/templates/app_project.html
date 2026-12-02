@@ -1,17 +1,17 @@
 {% extends "app_base.html" %}
-{# One hackathon entry. Content: its block in content/data/_projects.yaml. #}
+{# One hackathon entry. Content: its block in one of content/data/_projects*.yaml. #}
 {% block main %}
 {% set p = page.project %}
 <article class="proj">
-  <a class="backb" href="{{ SITEURL }}/v1.08/{% if not p.place %}#entries{% endif %}" data-back>{{ ui.icon('left') }}<span>Back</span></a>
+  <a class="backb" href="{{ SITEURL }}/{{ p.event_page }}{% if not p.place %}#entries{% endif %}" data-back>{{ ui.icon('left') }}<span>Back</span></a>
   <div class="hero"{% if p.preview %} data-clip{% endif %} data-vt="project-{{ p.slug }}">
     <img src="{{ SITEURL }}/images/{{ p.poster }}" alt="{{ p.alt|e }}" fetchpriority="high" decoding="async">
     {% if p.preview %}<video src="{{ SITEURL }}/images/{{ p.preview }}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>{% endif %}
   </div>
   {% if p.place %}
-  <p class="pmeta">Winner · {{ ui.ORDINAL[p.place] }} place · {{ projects_event|e }}</p>
+  <p class="pmeta">Winner · {{ ui.ORDINAL[p.place] }} place · {{ p.event|e }}</p>
   {% else %}
-  <p class="pmeta">Entry · {{ projects_event|e }}</p>
+  <p class="pmeta">Entry · {{ p.event|e }}</p>
   {% endif %}
   <h1 class="ptitle2">{{ p.name|e }}</h1>
   <p class="lede">{{ p.tagline|e }}</p>

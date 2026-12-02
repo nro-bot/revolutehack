@@ -70,7 +70,10 @@ class YamlPageGenerator(Generator):
 
         self.site = data_file("_site.yaml")
         self._prepare_social(self.site)
-        self.projects = self._prepare_projects(data_file("_projects.yaml"))
+        # One entries file per hackathon: _projects.yaml, _projects-v1.11.yaml, ...
+        self.project_sets = [self._prepare_projects(_load(os.path.join(data_dir, name)))
+                             for name in sorted(os.listdir(data_dir)) if name.startswith("_projects") and name.endswith(".yaml")]
+        self.projects = {"projects": [p for s in self.project_sets for p in s.get("projects", [])]}
         self.tutorial = data_file("_tutorial.yaml")
         self._prepare_tutorial(self.tutorial)
 
@@ -108,7 +111,7 @@ class YamlPageGenerator(Generator):
         # Every site the pages may load in a frame, for the Content Security
         # Policy: anything named `embed` or `map_embed` in the data files.
         origins = set()
-        self._collect_origins([self.site, self.projects, raw], origins)
+        self._collect_origins([self.site, *self.project_sets, raw], origins)
         self.site["frame_origins"] = sorted(origins)
 
     # ---- app pages -------------------------------------------------------
@@ -314,6 +317,8 @@ class YamlPageGenerator(Generator):
         """Fill in each project's poster, optional preview clip, and neighbours."""
         projects = data.get("projects") or []
         for i, project in enumerate(projects):
+            project["event"] = data.get("event", "")
+            project["event_page"] = data.get("event_page", "")
             folder = os.path.join(self.path, "images", "projects", project["slug"])
             project["poster"] = f"projects/{project['slug']}/poster.jpg"
             self._add_youtube(project)
@@ -357,7 +362,7 @@ class YamlPageGenerator(Generator):
                     self.gallery_jobs.append((src, event["thumb"], THUMB_MAX_PX))
         elif layout == "previous":
             # The entries, when _projects.yaml is this event's.
-            data["entries"] = self.projects.get("projects", []) if self.projects.get("event") == data.get("title") else []
+            data["entries"] = next((s.get("projects", []) for s in self.project_sets if s.get("event") == data.get("title")), [])
             photos = data.get("photos") or {}
             if photos.get("folder"):
                 items = [i for i in self._collect_gallery(photos["folder"], photos) if i["kind"] == "photo"]
@@ -553,7 +558,6 @@ class YamlPageGenerator(Generator):
                     "page": data,
                     "site": self.site,
                     "projects": self.projects.get("projects", []),
-                    "projects_event": self.projects.get("event", ""),
                     "tutorial": self.tutorial,
                 },
                 relative_urls=self.settings["RELATIVE_URLS"],

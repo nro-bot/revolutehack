@@ -1,0 +1,43 @@
+# =============================================================================
+#  Revolute v1.11: hackathon entries (content/data/_projects-v1.11.yaml)
+# =============================================================================
+#  Same shape as _projects.yaml. Each entry appears under Entries on /v1.11/
+#  and gets its own page at /projects/<slug>/. Media for an entry lives in
+#  content/images/projects/<slug>/: poster.jpg and preview.mp4 (a silent
+#  8 second loop, cut from the demo recording).
+#
+#  To fill in: each entry's name, team, tagline and GitHub link, and a
+#  `youtube` id once the demo recording is uploaded.
+# =============================================================================
+
+event: "Revolute v1.11"
+event_page: "v1.11/"
+
+projects:
+  - slug: v1-11-entry-1
+    name: "Entry #1"
+    tagline: "A demo from the Thanksgivathon."
+    team: ["TBA"]
+    alt: "A demo from Revolute v1.11"
+    github: "https://github.com/orgs/Revolute-Hackathon"
+
+  - slug: v1-11-entry-2
+    name: "Entry #2"
+    tagline: "A demo from the Thanksgivathon."
+    team: ["TBA"]
+    alt: "A demo from Revolute v1.11"
+    github: "https://github.com/orgs/Revolute-Hackathon"
+
+  - slug: v1-11-entry-3
+    name: "Entry #3"
+    tagline: "A demo from the Thanksgivathon."
+    team: ["TBA"]
+    alt: "A demo from Revolute v1.11"
+    github: "https://github.com/orgs/Revolute-Hackathon"
+
+  - slug: v1-11-entry-4
+    name: "Entry #4"
+    tagline: "A demo from the Thanksgivathon."
+    team: ["TBA"]
+    alt: "A demo from Revolute v1.11"
+    github: "https://github.com/orgs/Revolute-Hackathon"

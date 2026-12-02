@@ -20,8 +20,7 @@ sub: "Thanksgivathon"
 dates: "Nov. 20–21, 2026 · FabLab Kendall, Cambridge"
 
 # ---- Entries ----------------------------------------------------------------
-#  Shown when _projects.yaml carries `event: "Revolute v1.11"`. Until then:
-entries_note: "The entries are being written up. Check back soon."
+#  From _projects-v1.11.yaml.
 
 # ---- Agenda -----------------------------------------------------------------
 agenda:

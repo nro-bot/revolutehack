@@ -1,8 +1,9 @@
 # =============================================================================
-#  Revolute: hackathon entries (content/data/_projects.yaml)
+#  Revolute v1.08: hackathon entries (content/data/_projects.yaml)
 # =============================================================================
-#  One block per project. Each appears under Entries on
-#  /v1.08/ and gets its own page at /projects/<slug>/.
+#  One block per project. Each appears under Entries on the event's page
+#  (`event_page`) and gets its own page at /projects/<slug>/. Each hackathon
+#  has a file like this: _projects.yaml, _projects-v1.11.yaml, ...
 #
 #  Media for a project lives in content/images/projects/<slug>/:
 #     poster.jpg    required. A still frame, about 960 px wide.
@@ -25,6 +26,7 @@
 # =============================================================================
 
 event: "Revolute v1.08"
+event_page: "v1.08/"
 
 projects:
   - slug: safeserve

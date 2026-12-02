@@ -38,7 +38,7 @@ page with its own address.
 | `content/data/v1.11-site.yaml`  | `/previous/v1.11/`   | Revolute v1.11: the event page as it was (`path:`)          |
 | `content/data/gallery.yaml`     | `/gallery/`          | Every photo and video, filtered by All, Photos, Videos |
 | `content/data/community.yaml`   | `/community/`        | Social, Events, Affiliates, Team |
-| `content/data/_projects.yaml`   | `/projects/<slug>/`  | One page per hackathon entry |
+| `content/data/_projects*.yaml`   | `/projects/<slug>/`  | One page per hackathon entry |
 | `content/data/_site.yaml`       | —                    | Shared by every page: the bottom bar, the Register link, social accounts |
 
 A file with a `layout:` line is an app page. The older pages below have no
@@ -77,7 +77,7 @@ heading is the track's name) and add the file's name under `tracks:` in
 `upcoming.yaml`. It appears under the agenda on the Upcoming page and unfolds when
 tapped.
 
-**Add a hackathon entry.** Add a block to `_projects.yaml` and put its media
+**Add a hackathon entry.** Add a block to the event's `_projects*.yaml` and put its media
 in `content/images/projects/<slug>/`: `poster.jpg` (required) and
 `preview.mp4` (optional, a silent 6 to 8 second loop). The entry appears on
 the event's page and gets its own page.
