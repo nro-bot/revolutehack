@@ -4,10 +4,17 @@
 {% set p = page.project %}
 <article class="proj">
   <a class="backb" href="{{ SITEURL }}/{{ p.event_page }}{% if not p.place %}#entries{% endif %}" data-back>{{ ui.icon('left') }}<span>Back</span></a>
+  {% if p.youtube %}
+  {# The demo video, playing on its own (muted: browsers allow nothing else unasked). #}
+  <div class="hero yt" data-vt="project-{{ p.slug }}">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ p.youtube }}?autoplay=1&mute=1&rel=0&playsinline=1" title="{{ p.name|e }}: demo video" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  {% else %}
   <div class="hero"{% if p.preview %} data-clip{% endif %} data-vt="project-{{ p.slug }}">
     <img src="{{ SITEURL }}/images/{{ p.poster }}" alt="{{ p.alt|e }}" fetchpriority="high" decoding="async">
     {% if p.preview %}<video src="{{ SITEURL }}/images/{{ p.preview }}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>{% endif %}
   </div>
+  {% endif %}
   {% if p.place %}
   <p class="pmeta">Winner · {{ ui.ORDINAL[p.place] }} place · {{ p.event|e }}</p>
   {% else %}
@@ -16,12 +23,7 @@
   <h1 class="ptitle2">{{ p.name|e }}</h1>
   <p class="lede">{{ p.tagline|e }}</p>
   {% if p.youtube %}
-  {# The demo video, on the page. The player loads when scrolled to. #}
-  <div class="block">
-    <h2 class="h4">Demo</h2>
-    <div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/{{ p.youtube }}?rel=0" title="{{ p.name|e }}: demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <a class="go" href="{{ p.watch }}" target="_blank" rel="noopener">Open on YouTube</a>
-  </div>
+  <div class="cta"><a class="go" href="{{ p.watch }}" target="_blank" rel="noopener">Open on YouTube</a></div>
   {% endif %}
   <div class="block"><h2 class="h4">Team</h2><p>{{ p.team|join(', ')|e }}</p></div>
   {% if p.about %}<div class="block"><h2 class="h4">About</h2><p>{{ p.about|e }}</p></div>{% endif %}

@@ -772,20 +772,15 @@ textarea {
   height: 100%;
   object-fit: cover;
 }
-/* The demo video on an entry's page. */
-.proj .block:has(.ytwrap) {
-  justify-self: stretch;
-}
-.ytwrap {
-  width: min(100%, 760px);
+/* The demo video at the top of an entry's page, where the still and its
+   clip would be. Kept at 16:9 so the player is never cut off. */
+.hero.yt {
   aspect-ratio: 16 / 9;
-  margin-bottom: 10px;
-  border: 3px solid var(--ink);
   background: var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
 }
-.ytwrap iframe {
-  display: block;
+.hero iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
