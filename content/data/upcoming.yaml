@@ -34,7 +34,7 @@ facts:
       url: "https://www.google.com/maps/search/?api=1&query=FabLab+Kendall%2C+325+Main+St%2C+Cambridge%2C+MA+02142"
       apple_url: "https://maps.apple.com/?q=FabLab+Kendall&address=325+Main+St%2C+Cambridge%2C+MA+02142"
   - label: "What"
-    value: "Hack robotics with the Star Arm 102-LD and reBot arms. Free, bring a friend."
+    value: "Build with Star Arm 102-LD and reBot Arm b601-rs"
     wide: true
 
 hardware:
