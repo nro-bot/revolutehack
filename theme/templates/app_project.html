@@ -16,7 +16,12 @@
   <h1 class="ptitle2">{{ p.name|e }}</h1>
   <p class="lede">{{ p.tagline|e }}</p>
   {% if p.youtube %}
-  <div class="cta"><a class="btn" href="{{ p.watch }}" target="_blank" rel="noopener" {{ ui.pop(p.name, 'The demo video plays here.', p.embed, 'Open on YouTube', 'video') }}>YouTube</a></div>
+  {# The demo video, on the page. The player loads when scrolled to. #}
+  <div class="block">
+    <h2 class="h4">Demo</h2>
+    <div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/{{ p.youtube }}?rel=0" title="{{ p.name|e }}: demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <a class="go" href="{{ p.watch }}" target="_blank" rel="noopener">Open on YouTube</a>
+  </div>
   {% endif %}
   <div class="block"><h2 class="h4">Team</h2><p>{{ p.team|join(', ')|e }}</p></div>
   {% if p.about %}<div class="block"><h2 class="h4">About</h2><p>{{ p.about|e }}</p></div>{% endif %}
