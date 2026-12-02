@@ -33,7 +33,7 @@ projects:
   - slug: v1-11-entry-3
     name: "Entry #3"
     tagline: "A demo from the Thanksgivathon."
-    team: ["TBA"]
+    team: ["Sreenidhi Ramani", "Jaydip Dungarani"]
     alt: "A demo from Revolute v1.11"
     youtube: "R5E4dYnZCoA"
     github: "https://github.com/orgs/Revolute-Hackathon"
