@@ -1,25 +1,28 @@
 # =============================================================================
 #  Revolute: the next hackathon (content/data/upcoming.yaml)
 # =============================================================================
-#  Renders to /upcoming/. The next hackathon is not announced yet, so the page is a "coming soon"
-#  card: `coming_soon: true` leaves only the Overview, with these facts. When the next event is set, copy
+#  Renders to /upcoming/. `coming_soon: true` makes it one card, the Overview,
+#  with these facts: right for a workshop, or for a hackathon not yet announced.
+#  `register: true` adds the Register button (the event set in _site.yaml). When the next event is set, copy
 #  v1.11.yaml over this file (dropping `nav:` and `past:`) and fill it in.
 #  The Tutorial tab comes from _tutorial.yaml and content/docs/.
 # =============================================================================
 
 layout: upcoming
-coming_soon: true
-title: "Coming soon"
-description: "Revolute's next robotics and physical AI hackathon in Boston. Dates and theme to be announced."
+coming_soon: true       # one card, no tabs
+register: true          # the Register button, to the event in _site.yaml
+title: "reBot Arms Workshop #3"
+description: "Revolute reBot Arms Workshop #3: hack robotics with the Star Arm 102-LD and reBot arms. Friday, Dec. 4, 2026, 6:00 PM at Fab Hub Kendall, Cambridge. Free."
+og_image: "app/workshop-3.jpg"
 
 kicker: "Next up"
 photo:
-  src: "app/overview.jpg"            # a file in content/images/
-  alt: "A hacker leans in close to adjust a robot arm"
+  src: "app/workshop-3.jpg"          # a file in content/images/
+  alt: "A blue print of a reBot arm on black: Dec. 4, Fab Hub Kendall"
 
 facts:
   - label: "When"
-    value: "TBA"
+    value: "Fri, Dec. 4 · 6:00–7:00 PM"
   - label: "Where"
     value: "FabHub Kendall"
     map:
@@ -28,8 +31,8 @@ facts:
       embed: "https://www.google.com/maps?q=FabLab%20Kendall%2C%20325%20Main%20St%2C%20Cambridge%2C%20MA%2002142&z=16&output=embed"
       url: "https://www.google.com/maps/search/?api=1&query=FabLab+Kendall%2C+325+Main+St%2C+Cambridge%2C+MA+02142"
       apple_url: "https://maps.apple.com/?q=FabLab+Kendall&address=325+Main+St%2C+Cambridge%2C+MA+02142"
-  - label: "Theme"
-    value: "TBA"
+  - label: "What"
+    value: "Hack robotics with the Star Arm 102-LD and reBot arms. Free, bring a friend."
     wide: true
 
 hardware:

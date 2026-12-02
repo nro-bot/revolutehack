@@ -14,7 +14,7 @@
 
     <section class="panel" id="overview" aria-label="Overview">
       <div class="card big lead">
-        {% if page.past or page.coming_soon %}
+        {% if page.past or (page.coming_soon and not page.register) %}
         <div class="cmedia"><img src="{{ SITEURL }}/images/{{ page.photo.src }}" alt="{{ page.photo.alt|e }}" fetchpriority="high" decoding="async"></div>
         {% else %}
         {# The photo opens the Register popup, like the button under it. #}
@@ -23,7 +23,7 @@
         {% if page.kicker %}<p class="kick">{{ page.kicker|e }}</p>{% endif %}
         <h1 class="ev">{{ page.title|e }}</h1>
         {{ ui.facts(page.facts) }}
-        {% if not page.past and not page.coming_soon %}
+        {% if not page.past and (not page.coming_soon or page.register) %}
         {{ ui.register('btn hi') }}
         {% endif %}
       </div>
