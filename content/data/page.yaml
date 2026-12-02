@@ -1,14 +1,31 @@
 # =============================================================================
 #  Revolute: the homepage, the hackathons (content/data/page.yaml)
 # =============================================================================
-#  Renders to / (Events in the bottom bar): one card per hackathon,
-#  newest first. Each leads to the event's own page: v1.08.yaml, v1.11.yaml.
-#  `photo` is a file in content/images/ (a thumbnail is made at build time).
+#  Renders to / (Events in the bottom bar). Two headings: Upcoming, then
+#  Past. A card leads to the event's own page (`url`, a page of the site),
+#  opens its Luma page in the popup (`luma:` with the page's embed address),
+#  or opens the Luma profile's list of events (`opens: luma`). `photo` is a
+#  file in content/images/ (a thumbnail is made at build time).
+#  An upcoming event drops off the list, at the next build, once its `date`
+#  (or `end_date`) has passed; the weekly meetups are one card under Past.
 # =============================================================================
 
 layout: events
 title: "Events"
 description: "Revolute's past hackathons: the entries, agendas, photos and event pages."
+
+upcoming:
+  - title: "reBot Arms Workshop #3"
+    sub: "Hack robotics with the Star Arm and reBot arms"
+    date: 2026-12-04
+    when: "Fri, Dec. 4, 2026 · 6:00 PM"
+    where: "Fab Hub Kendall, Cambridge"
+    photo: "events/workshop-3.jpg"
+    alt: "A blue print of a reBot arm on black"
+    luma:
+      url: "https://luma.com/db88bchk"
+      embed: "https://luma.com/embed/event/evt-I6liEQ6KFwvg73y/simple"
+      action: "Register on Luma"
 
 events:
   - title: "Revolute v1.11"
@@ -25,3 +42,10 @@ events:
     photo: "hackday/2026-08-02_16-54-21-DSC02691.jpg"
     alt: "Everyone at Revolute Hackathon v1.08 in one group photo"
     url: "/v1.08/"
+  - title: "Friday Meetups"
+    sub: "reBot Arms Workshops · Hackathon Planning"
+    when: "Fridays, 6:00 PM"
+    where: "Fab Hub Kendall, Cambridge"
+    photo: "events/workshop-2.jpg"
+    alt: "The poster for a reBot Arms workshop"
+    opens: luma

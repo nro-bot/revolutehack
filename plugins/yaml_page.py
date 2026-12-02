@@ -345,8 +345,11 @@ class YamlPageGenerator(Generator):
             files = (data.get("tracks") or {}).get("files") or []
             data["tracks_data"] = [t for t in (self._read_doc(tracks_dir, str(f), "page.yaml") for f in files) if t]
         elif layout == "events":
+            # Upcoming events drop off once their day has passed.
+            today = datetime.date.today()
+            data["upcoming"] = [e for e in data.get("upcoming") or [] if self._event_date(e) >= today]
             # The event cards: each photo gets a thumbnail, made at build time.
-            for event in data.get("events") or []:
+            for event in (data["upcoming"] or []) + (data.get("events") or []):
                 if event.get("photo"):
                     src = os.path.join(self.path, "images", event["photo"])
                     stem = re.sub(r"[^A-Za-z0-9_-]+", "-", os.path.splitext(os.path.basename(event["photo"]))[0]).strip("-")

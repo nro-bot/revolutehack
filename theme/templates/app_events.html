@@ -1,5 +1,22 @@
 {% extends "app_base.html" %}
-{# The past hackathons: one card each, newest first. Content: content/data/previous.yaml. #}
+{# The homepage: the hackathons and meetups, upcoming then past. Content:
+   content/data/page.yaml. #}
+{% macro card(ev) %}
+  {% if ev.luma %}
+  <a class="win evcard" href="{{ ev.luma.url|e }}" target="_blank" rel="noopener" {{ ui.pop(ev.title, ev.sub or '', ev.luma.embed, ev.luma.action or 'Open on Luma') }}>
+  {% elif ev.opens == 'luma' %}
+  <a class="win evcard" href="{{ (site.social|selectattr('id', 'equalto', 'luma')|first).url|e }}" target="_blank" rel="noopener" {{ ui.social_pop(site.social|selectattr('id', 'equalto', 'luma')|first) }}>
+  {% else %}
+  <a class="win evcard" href="{{ ev.url if ev.url.startswith('#') else SITEURL ~ ev.url }}">
+  {% endif %}
+    <span class="media"><img src="{{ SITEURL }}/images/{{ ev.thumb }}" alt="{{ ev.alt|e }}" loading="lazy" decoding="async"></span>
+    <span class="body">
+      <span class="win-name">{{ ev.title|e }}</span>
+      <span class="team">{{ ev.sub|e }}</span>
+      <span class="tag">{{ ev.when|e }} · {{ ev.where|e }}</span>
+    </span>
+  </a>
+{% endmacro %}
 {% block main %}
 <div class="sheet">
   <header class="evhead">
@@ -8,17 +25,19 @@
       <h1>{{ page.title|e }}</h1>
     </div>
   </header>
-  <div class="wall evwall">
-    {% for ev in page.events %}
-    <a class="win evcard" href="{{ ev.url if ev.url.startswith('#') else SITEURL ~ ev.url }}">
-      <span class="media"><img src="{{ SITEURL }}/images/{{ ev.thumb }}" alt="{{ ev.alt|e }}" loading="lazy" decoding="async"></span>
-      <span class="body">
-        <span class="win-name">{{ ev.title|e }}</span>
-        <span class="team">{{ ev.sub|e }}</span>
-        <span class="tag">{{ ev.when|e }} · {{ ev.where|e }}</span>
-      </span>
-    </a>
-    {% endfor %}
-  </div>
+  {% if page.upcoming %}
+  <section class="sec">
+    <h2 class="lab">Upcoming</h2>
+    <div class="wall evwall">
+      {% for ev in page.upcoming %}{{ card(ev) }}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  <section class="sec">
+    <h2 class="lab">Past</h2>
+    <div class="wall evwall">
+      {% for ev in page.events %}{{ card(ev) }}{% endfor %}
+    </div>
+  </section>
 </div>
 {% endblock %}

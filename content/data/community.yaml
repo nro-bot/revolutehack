@@ -35,6 +35,10 @@ events:
     host: "Board Game Night Working Group, at Tutor Intelligence, Watertown · 6:30 PM"
     url: "https://boardgamenightwg.com/boston/"
     embed: "https://boardgamenightwg.com/boston/"
+  - date: 2026-12-04
+    title: "Revolute reBot Arms Workshop #3"
+    host: "Revolute, at Fab Hub Kendall · 6:00 PM"
+    register: true
   - date: 2026-12-10
     title: "Addisu Taddese: Robotics in the Real World"
     host: "Boston Robot Hackers"
