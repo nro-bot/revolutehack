@@ -25,7 +25,7 @@ projects:
   - slug: v1-11-entry-2
     name: "Entry #2"
     tagline: "A demo from the Thanksgivathon."
-    team: ["TBA"]
+    team: ["Paul Gesel", "Rithvik Shivva", "Satvik Tajane"]
     alt: "A demo from Revolute v1.11"
     youtube: "utc4JxYIQs4"
     github: "https://github.com/orgs/Revolute-Hackathon"
