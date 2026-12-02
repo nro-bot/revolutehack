@@ -16,7 +16,6 @@ event_page: "v1.11/"
 projects:
   - slug: v1-11-entry-1
     name: "Entry #1"
-    tagline: "A demo from the Thanksgivathon."
     team: ["Raj Harshit Srirangam"]
     alt: "A demo from Revolute v1.11"
     youtube: "GvLPlpm_ods"
@@ -24,7 +23,6 @@ projects:
 
   - slug: v1-11-entry-2
     name: "Entry #2"
-    tagline: "A demo from the Thanksgivathon."
     team: ["Paul Gesel", "Rithvik Shivva", "Satvik Tajane"]
     alt: "A demo from Revolute v1.11"
     youtube: "utc4JxYIQs4"
@@ -32,7 +30,6 @@ projects:
 
   - slug: v1-11-entry-3
     name: "Entry #3"
-    tagline: "A demo from the Thanksgivathon."
     team: ["Sreenidhi Ramani", "Jaydip Dungarani"]
     alt: "A demo from Revolute v1.11"
     youtube: "R5E4dYnZCoA"
@@ -40,7 +37,6 @@ projects:
 
   - slug: v1-11-entry-4
     name: "Entry #4"
-    tagline: "A demo from the Thanksgivathon."
     team: ["Pang Pulkes", "Tatjana Hoesch", "Branden Morioka", "Meg Saksiriwatekul"]
     alt: "A demo from Revolute v1.11"
     youtube: "6HzbNt_rAvY"

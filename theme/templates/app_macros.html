@@ -107,7 +107,7 @@
   <span class="body">
     <span class="win-name">{{ p.name|e }}</span>
     <span class="team">{{ p.team|join(', ')|e }}</span>
-    <span class="tag">{{ p.tagline|e }}</span>
+    {% if p.tagline %}<span class="tag">{{ p.tagline|e }}</span>{% endif %}
     <span class="go">Open</span>
   </span>
 </a>

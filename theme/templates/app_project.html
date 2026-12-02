@@ -21,7 +21,7 @@
   <p class="pmeta">Entry · {{ p.event|e }}</p>
   {% endif %}
   <h1 class="ptitle2">{{ p.name|e }}</h1>
-  <p class="lede">{{ p.tagline|e }}</p>
+  {% if p.tagline %}<p class="lede">{{ p.tagline|e }}</p>{% endif %}
   <div class="block"><h2 class="h4">Team</h2><p>{{ p.team|join(', ')|e }}</p></div>
   {% if p.about %}<div class="block"><h2 class="h4">About</h2><p>{{ p.about|e }}</p></div>{% endif %}
   {% if p.built_with %}
