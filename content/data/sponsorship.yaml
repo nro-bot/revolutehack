@@ -2,7 +2,8 @@
 #  Revolute: the Sponsorship page (content/data/sponsorship.yaml)
 # =============================================================================
 #  Renders to /sponsorship/. Plain text only, no HTML. It is reached from the
-#  Team tab on the Community page.
+#  Team tab on the Community page. Three tabs: Sponsors (who backs Revolute,
+#  by group, with logos), Tiers, Policies.
 # =============================================================================
 
 layout: sponsorship
@@ -13,6 +14,32 @@ kicker: "Sponsor Revolute"
 
 dek: "Sponsor Revolute and help us make Boston the forefront of Embodied AI."
 contact: "Interested in sponsoring? Email us and we'll follow up."
+
+# ---- Sponsors ---------------------------------------------------------------
+#  The groups shown on the Sponsors tab, each a row of logos. A logo is a
+#  file in content/images/ (png or svg); `sub` is a small line under it.
+sponsors_intro: "Revolute is made possible by its sponsors and partners. Interested in joining them? See the tiers and get in touch."
+sponsors:
+  - label: "Sponsored by"
+    logos:
+      - img: "seeedstudio.png"
+        alt: "Seeed Studio"
+        url: "https://www.seeedstudio.com/"
+      - img: "minoic_logo.svg"
+        alt: "Minoic Intelligence"
+        url: "https://minoic.ai/"
+  - label: "Hosted by"
+    logos:
+      - img: "fabfoundation.png"
+        alt: "Fab Foundation"
+        url: "https://fabfoundation.org/"
+        sub: "FabLab Kendall"
+  - label: "Partners"
+    logos:
+      - img: "miters.svg"
+        alt: "MITERS"
+        url: "https://miters.mit.edu/"
+        sub: "Boston Robot Hackers"
 
 # ---- Tiers ------------------------------------------------------------------
 #  Smallest first. Each tier gets a card listing what it includes.

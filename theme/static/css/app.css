@@ -1899,6 +1899,39 @@ textarea {
 
 /* Sponsorship: a card per tier, listing what it includes. What a tier adds
    over the one before it is in bold. */
+/* The sponsors' logos, a row per group. */
+.logos {
+  justify-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+.logo {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  min-height: 96px;
+  padding: 18px 20px;
+  border: 3px solid var(--ink);
+  background: var(--white);
+  box-shadow: 3px 3px 0 var(--ink);
+  text-decoration: none;
+}
+.logo img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  max-height: 48px;
+  object-fit: contain;
+}
+.logo small {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
 .tiers {
   justify-self: stretch;
   display: grid;
