@@ -48,4 +48,4 @@ events:
     where: "Fab Hub Kendall, Cambridge"
     photo: "events/workshop-2.jpg"
     alt: "The poster for a reBot Arms workshop"
-    opens: luma
+    url: "/meetups/"
