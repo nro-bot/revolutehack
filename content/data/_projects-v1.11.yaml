@@ -6,8 +6,8 @@
 #  content/images/projects/<slug>/: poster.jpg and preview.mp4 (a silent
 #  8 second loop, cut from the demo recording).
 #
-#  To fill in: each entry's name, team, tagline and GitHub link, and a
-#  `youtube` id once the demo recording is uploaded.
+#  To fill in: each entry's name, team, tagline and GitHub link. The
+#  `youtube` ids are the demo recordings on the Revolute Hackathon channel.
 # =============================================================================
 
 event: "Revolute v1.11"
@@ -19,6 +19,7 @@ projects:
     tagline: "A demo from the Thanksgivathon."
     team: ["TBA"]
     alt: "A demo from Revolute v1.11"
+    youtube: "GvLPlpm_ods"
     github: "https://github.com/orgs/Revolute-Hackathon"
 
   - slug: v1-11-entry-2
@@ -26,6 +27,7 @@ projects:
     tagline: "A demo from the Thanksgivathon."
     team: ["TBA"]
     alt: "A demo from Revolute v1.11"
+    youtube: "utc4JxYIQs4"
     github: "https://github.com/orgs/Revolute-Hackathon"
 
   - slug: v1-11-entry-3
@@ -33,6 +35,7 @@ projects:
     tagline: "A demo from the Thanksgivathon."
     team: ["TBA"]
     alt: "A demo from Revolute v1.11"
+    youtube: "R5E4dYnZCoA"
     github: "https://github.com/orgs/Revolute-Hackathon"
 
   - slug: v1-11-entry-4
@@ -40,4 +43,5 @@ projects:
     tagline: "A demo from the Thanksgivathon."
     team: ["TBA"]
     alt: "A demo from Revolute v1.11"
+    youtube: "6HzbNt_rAvY"
     github: "https://github.com/orgs/Revolute-Hackathon"
