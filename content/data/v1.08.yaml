@@ -1,14 +1,14 @@
 # =============================================================================
 #  Revolute v1.08 (content/data/v1.08.yaml)
 # =============================================================================
-#  Renders to /v1.08/, listed on the homepage. A header names the event, then
+#  Renders to /v1.08/, listed on /events/. A header names the event, then
 #  four tabs: Entries, Agenda, Photos, About. Entries come from
 #  _projects.yaml, winners first. Everything else is here.
 # =============================================================================
 
 layout: previous
 nav: events             # highlights Events in the bottom bar
-back: ""                # where the back button leads: the events list, the homepage
+back: "events/"         # the back button leads to the events list
 title: "Revolute v1.08"
 description: "Revolute Hackathon v1.08: cooking with robot arms. Aug. 1–2, 2026 at FabLab Kendall, Cambridge. Winners, every entry, the agenda and photos."
 

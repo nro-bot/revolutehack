@@ -11,7 +11,7 @@
 
 layout: events
 nav: events             # highlights Events in the bottom bar
-back: ""                # the back button leads home
+back: "events/"         # the back button leads to the events list
 title: "Friday Meetups"
 description: "Revolute's Friday meetups at Fab Hub Kendall, Cambridge: reBot Arms Workshops and Hackathon Planning nights, 6:00 PM."
 

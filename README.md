@@ -30,8 +30,8 @@ page with its own address.
 | File                            | URL                  | What it is |
 |---------------------------------|----------------------|------------|
 | `content/data/_tutorial.yaml`   | `/#tutorial`         | The Tutorial tab: the order of the steps, which are Markdown files in `content/docs/` |
-| `content/data/page.yaml`        | `/`                  | Events: a card per hackathon (the homepage)                 |
-| `content/data/upcoming.yaml`    | `/upcoming/`         | The next hackathon, or a coming-soon card                   |
+| `content/data/page.yaml`        | `/`                  | The next event, or a coming-soon card (the homepage)        |
+| `content/data/events.yaml`      | `/events/`           | Events: a card per hackathon, upcoming then past            |
 | `content/data/meetups.yaml`     | `/meetups/`          | The Friday meetups: workshops and planning nights           |
 | `content/data/v1.08.yaml`       | `/v1.08/`            | Revolute v1.08: Entries, Agenda, Photos, About              |
 | `content/data/v1.11.yaml`       | `/v1.11/`            | Revolute v1.11: Entries, Agenda, Photos, About              |
@@ -46,7 +46,6 @@ A file with a `layout:` line is an app page. The older pages below have no
 
 | File                            | URL             |
 |---------------------------------|-----------------|
-| `content/data/events.yaml`      | `/events/`      |
 
 `content/previous/<version>/` holds each past hackathon's own event site,
 kept as it was and copied through as is, not built from YAML. It is served at
@@ -62,7 +61,7 @@ the event's Luma page and `embed` to its "Embed Event Page" address (on Luma:
 the event's manage page, More, "Embed Registration Button"). Every Register
 button on the site follows.
 
-**Change the upcoming hackathon.** Edit `upcoming.yaml`: `title`, the `facts`
+**Change the upcoming hackathon.** Edit `page.yaml`: `title`, the `facts`
 tiles, `hardware`, `agenda`. Each tab's card is sized to fit one
 screen, so keep the lists short.
 
@@ -74,7 +73,7 @@ tab on the homepage, at `/#tutorial-<name>`. Code blocks get a Copy button and
 
 **Add a track.** Write it as a Markdown file in `content/tracks/` (its first
 heading is the track's name) and add the file's name under `tracks:` in
-`upcoming.yaml`. It appears under the agenda on the Upcoming page and unfolds when
+`page.yaml`. It appears under the agenda on the homepage and unfolds when
 tapped.
 
 **Add a hackathon entry.** Add a block to the event's `_projects*.yaml` and put its media
