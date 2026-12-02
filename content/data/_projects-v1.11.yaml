@@ -41,7 +41,7 @@ projects:
   - slug: v1-11-entry-4
     name: "Entry #4"
     tagline: "A demo from the Thanksgivathon."
-    team: ["TBA"]
+    team: ["Pang Pulkes", "Tatjana Hoesch", "Branden Morioka", "Meg Saksiriwatekul"]
     alt: "A demo from Revolute v1.11"
     youtube: "6HzbNt_rAvY"
     github: "https://github.com/orgs/Revolute-Hackathon"
