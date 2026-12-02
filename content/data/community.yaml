@@ -45,6 +45,33 @@ events:
     url: "https://bostonrobothackers.com/news/30-december-talk-announcement.html"
     embed: "https://bostonrobothackers.com/news/30-december-talk-announcement.html"
 
+# ---- Sponsors ---------------------------------------------------------------
+#  The Sponsors tab: who backs Revolute, by group, each a row of logos. A logo is a
+#  file in content/images/ (png or svg); `sub` is a small line under it.
+sponsors_intro: "Revolute is made possible by its sponsors and partners. Interested in joining them? See the sponsorship tiers."
+sponsors:
+  - label: "Sponsored by"
+    logos:
+      - img: "seeedstudio.png"
+        alt: "Seeed Studio"
+        url: "https://www.seeedstudio.com/"
+      - img: "minoic_logo.svg"
+        alt: "Minoic Intelligence"
+        url: "https://minoic.ai/"
+  - label: "Hosted by"
+    logos:
+      - img: "fabfoundation.png"
+        alt: "Fab Foundation"
+        url: "https://fabfoundation.org/"
+        sub: "FabLab Kendall"
+  - label: "Partners"
+    logos:
+      - img: "miters.svg"
+        alt: "MITERS"
+        url: "https://miters.mit.edu/"
+        sub: "Boston Robot Hackers"
+
+
 # ---- Affiliates -------------------------------------------------------------
 #  Each card opens the group's site in a popup. `embed` is the address shown
 #  inside the popup: leave it out if the site does not allow being embedded.

@@ -1,27 +1,9 @@
 {% extends "app_base.html" %}
-{# Sponsors, sponsorship tiers and policies. Content: content/data/sponsorship.yaml. #}
+{# Sponsorship tiers and policies. Content: content/data/sponsorship.yaml. #}
 {% block main %}
 <div class="sheet panels">
-  {{ ui.subnav([('sponsors', 'Sponsors'), ('tiers', 'Tiers'), ('policies', 'Policies')]) }}
+  {{ ui.subnav([('tiers', 'Tiers'), ('policies', 'Policies')]) }}
   <h1 class="pagekick">{{ (page.kicker or page.title)|e }}</h1>
-
-  <section class="panel" id="sponsors" aria-label="Sponsors">
-    <p class="lede">{{ page.sponsors_intro|e }}</p>
-    {% for group in page.sponsors %}
-    <section class="sec">
-      <h2 class="lab">{{ group.label|e }}</h2>
-      <div class="logos">
-        {% for logo in group.logos %}
-        <a class="logo" href="{{ logo.url|e }}" target="_blank" rel="noopener">
-          <img src="{{ SITEURL }}/images/{{ logo.img }}" alt="{{ logo.alt|e }}" loading="lazy" decoding="async">
-          {% if logo.sub %}<small>{{ logo.sub|e }}</small>{% endif %}
-        </a>
-        {% endfor %}
-      </div>
-    </section>
-    {% endfor %}
-    <div><a class="btn" href="#tiers">Sponsorship tiers</a></div>
-  </section>
 
   <section class="panel" id="tiers" aria-label="Tiers">
     <p class="lede">{{ page.dek|e }}</p>
