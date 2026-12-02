@@ -30,6 +30,49 @@ title: "Gallery"
 description: "Photos and videos from Revolute hackathons and the robot arms on the bench."
 
 albums:
+  - folder: thanksgivathon
+    tag: "v1.11"
+    alt: "Revolute v1.11, the Thanksgivathon"
+    first: [group]
+    meta:
+      group:        { caption: "Everyone at Revolute v1.11 in one group photo" }
+      IMG_9049:     { caption: "A reBot arm clamped to a bench" }
+      IMG_9051:     { caption: "Two reBot arms side by side on a table" }
+      IMG_9054:     { caption: "A reBot arm set up at the front of the room" }
+      IMG_9056:     { caption: "A reBot arm beside its leader arm" }
+      IMG_9059:     { caption: "The room on Saturday morning" }
+      IMG_9062:     { caption: "Hackers talking at a standing table" }
+      IMG_9063:     { caption: "Two hackers at a laptop with a reBot arm" }
+      IMG_9070:     { caption: "Two hackers adjusting a reBot arm" }
+      IMG_9072:     { caption: "A reBot arm up close, behind a laptop" }
+      "201358513":    { caption: "Setting up a laptop and camera on a table" }
+      "211333928":    { caption: "A hacker sets a can down in front of the arm" }
+      "213302153":    { caption: "A team with their reBot arm and a xylophone" }
+      "214758019":    { caption: "Two hackers present their arm" }
+      IMG_9073:     { caption: "A reBot arm plays a xylophone", duration: "0:49" }
+      IMG_9074:     { caption: "A team teleoperates their arm", duration: "0:41" }
+      IMG_9075:     { caption: "The arm reaches for a can", duration: "0:15" }
+      IMG_9076:     { caption: "Teleoperation with the leader arm", duration: "0:41" }
+      IMG_9077:     { caption: "A reBot arm at work", duration: "0:16" }
+      IMG_9078:     { caption: "The arm picks up a can", duration: "0:53" }
+      IMG_9079:     { caption: "The arm at a busy bench", duration: "0:12" }
+      IMG_9080:     { caption: "The arm, seen across the room", duration: "1:37" }
+      IMG_9081:     { caption: "A demo with the arm and a bowl", duration: "0:31" }
+      IMG_9082:     { caption: "The gripper closes on a can", duration: "0:05" }
+      IMG_9083:     { caption: "Gripping a can", duration: "0:44" }
+      IMG_9084:     { caption: "The arm plays the xylophone", duration: "0:06" }
+      IMG_9085:     { caption: "The xylophone, from the side", duration: "0:18" }
+      IMG_9086:     { caption: "A team at their bench", duration: "0:31" }
+      IMG_9087:     { caption: "A team watches their arm", duration: "0:44" }
+      "194614901":    { caption: "The arm beside a table", duration: "1:29" }
+      "194809075":    { caption: "Working on the arm", duration: "1:54" }
+      "201502417":    { caption: "A team gathers around the arm", duration: "0:15" }
+      "205454515":    { caption: "A team presents at the demos", duration: "0:16" }
+      "211249022":    { caption: "The arm lifts a can", duration: "0:45" }
+      "211355749":    { caption: "The arm picks up a cup", duration: "0:39" }
+      "212250228":    { caption: "A team's demo", duration: "0:52" }
+      "214317338":    { caption: "Demos at the open house", duration: "0:08" }
+
   - folder: hackday
     tag: "v1.08"
     credit: "Photo: James R Desmond"
