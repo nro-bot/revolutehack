@@ -43,8 +43,8 @@ register:
 # The bottom bar. `path` is the page's address ("" is the homepage).
 # `icon` is one of the drawings in theme/templates/app_macros.html.
 nav:
-  - { id: upcoming,  label: "Upcoming",  path: "upcoming/",  icon: cal }
-  - { id: events,    label: "Events",    path: "",           icon: cup }
+  - { id: upcoming,  label: "Upcoming",  path: "",           icon: cal }
+  - { id: events,    label: "Events",    path: "events/",    icon: cup }
   - { id: gallery,   label: "Gallery",   path: "gallery/",   icon: pic }
   - { id: community, label: "Community", path: "community/", icon: ppl }
 

@@ -31,10 +31,10 @@
 <link rel="manifest" href="{{ SITEURL }}/theme/manifest.webmanifest">
 <link rel="preload" href="{{ SITEURL }}/theme/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ SITEURL }}/theme/fonts/courier-prime-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ SITEURL }}/theme/css/app.css">
+<link rel="stylesheet" href="{{ SITEURL }}/theme/css/app.css?v={{ site.asset_v['css/app.css'] }}">
 {# Not a module, on purpose: it has to run before the page is first drawn. #}
-<script src="{{ SITEURL }}/theme/js/transitions.js"></script>
-<script type="module" src="{{ SITEURL }}/theme/js/app.js"></script>
+<script src="{{ SITEURL }}/theme/js/transitions.js?v={{ site.asset_v['js/transitions.js'] }}"></script>
+<script type="module" src="{{ SITEURL }}/theme/js/app.js?v={{ site.asset_v['js/app.js'] }}"></script>
 {# Start loading a page when a link to it is hovered or touched, so the tap
    itself feels instant. Media files and popups are left alone. #}
 <script type="speculationrules">
