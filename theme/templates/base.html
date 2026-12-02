@@ -16,7 +16,7 @@
 </script>
 {% block meta %}{% endblock %}
 <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
-<link rel="stylesheet" href="{{ SITEURL }}/theme/css/style.css">
+<link rel="stylesheet" href="{{ SITEURL }}/theme/css/style.css?v={{ site.asset_v['css/style.css'] if site is defined and site.asset_v is defined else '' }}">
 </head>
 <body>
 {% block content %}{% endblock %}

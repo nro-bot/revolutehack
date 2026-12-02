@@ -24,6 +24,7 @@ Files whose name starts with `_` are data, never pages:
 """
 
 import datetime
+import hashlib
 import logging
 import os
 import re
@@ -547,8 +548,24 @@ class YamlPageGenerator(Generator):
             else:
                 shutil.copyfile(src, dest)
 
+    def _asset_versions(self):
+        """A short fingerprint of each stylesheet and script, from its contents.
+
+        The templates put it in the file's address (app.css?v=1a2b3c4d), so a
+        changed file has a new address and no browser keeps serving a stale
+        copy: readers never need to force a refresh after a deploy."""
+        versions = {}
+        static = os.path.join(self.theme, "static")
+        for rel in ("css/app.css", "css/style.css", "js/app.js", "js/transitions.js"):
+            path = os.path.join(static, rel)
+            if os.path.exists(path):
+                with open(path, "rb") as f:
+                    versions[rel] = hashlib.sha256(f.read()).hexdigest()[:8]
+        return versions
+
     def generate_output(self, writer):
         self._write_gallery_files()
+        self.site["asset_v"] = self._asset_versions()
         for output_name, template, data in self.pages_data:
             writer.write_file(
                 name=output_name,
