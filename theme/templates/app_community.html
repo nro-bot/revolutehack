@@ -45,7 +45,7 @@
       <h2 class="lab">{{ group.label|e }}</h2>
       <div class="logos">
         {% for logo in group.logos %}
-        <a class="logo" href="{{ logo.url|e }}" target="_blank" rel="noopener">
+        <a class="slogo" href="{{ logo.url|e }}" target="_blank" rel="noopener">
           <img src="{{ SITEURL }}/images/{{ logo.img }}" alt="{{ logo.alt|e }}" loading="lazy" decoding="async">
           {% if logo.sub %}<small>{{ logo.sub|e }}</small>{% endif %}
         </a>
