@@ -1,0 +1,103 @@
+# =============================================================================
+#  Revolute: the next hackathon (content/data/upcoming.yaml)
+# =============================================================================
+#  Renders to /upcoming/. `coming_soon: true` makes it one card, the Overview,
+#  with these facts: right for a workshop, or for a hackathon not yet announced.
+#  `register: true` adds the Register button (the event set in _site.yaml). When the next event is set, copy
+#  v1.11.yaml over this file (dropping `nav:` and `past:`) and fill it in.
+#  The Tutorial tab comes from _tutorial.yaml and content/docs/.
+# =============================================================================
+
+layout: upcoming
+coming_soon: true       # one card, no tabs
+register: true          # the Register button, to the event in _site.yaml
+title: "reBot Arms Workshop #3"
+description: "Revolute reBot Arms Workshop #3: hack robotics with the Star Arm 102-LD and reBot arms. Friday, Dec. 4, 2026, 6:00 PM at Fab Hub Kendall, Cambridge. Free."
+og_image: "app/workshop-3.jpg"
+
+kicker: "Next up"
+photo:
+  src: "app/workshop-3.jpg"          # a file in content/images/
+  alt: "A blue print of a reBot arm on black: Dec. 4, Fab Hub Kendall"
+  fit: contain                       # show the whole picture; a photo is cropped to fill instead
+  bg: "#2b2b2b"                      # the colour around it
+
+facts:
+  - label: "When"
+    value: "Fri, Dec. 4 · 6:00–7:00 PM"
+  - label: "Where"
+    value: "FabHub Kendall"
+    map:
+      title: "FabHub Kendall"
+      address: "325 Main St, Cambridge, MA 02142"
+      embed: "https://www.google.com/maps?q=FabLab%20Kendall%2C%20325%20Main%20St%2C%20Cambridge%2C%20MA%2002142&z=16&output=embed"
+      url: "https://www.google.com/maps/search/?api=1&query=FabLab+Kendall%2C+325+Main+St%2C+Cambridge%2C+MA+02142"
+      apple_url: "https://maps.apple.com/?q=FabLab+Kendall&address=325+Main+St%2C+Cambridge%2C+MA+02142"
+  - label: "What"
+    value: "Build with the Star Arm 102-LD and the reBot Arm B601-RS."
+    wide: true
+
+hardware:
+  title: "What you get"
+  # One tile each, with the maker's own product picture. Tapping a tile opens
+  # its picture in a popup, with nothing written under it. The `caption` is
+  # not shown: it describes the picture for screen readers. The `credit` is
+  # not shown either: it records whose picture it is. With a `link:` line,
+  # tapping the picture in the popup opens that address, such as the
+  # product's page on its maker's site, in a new tab. Add an `embed:` line
+  # with the same address to show that page in a popup on this site
+  # instead: only for sites that allow being embedded, or the popup stays
+  # blank.
+  # A tile with a `video:` line plays that file (in content/images/) in the
+  # popup instead, with `poster` as the still shown before it starts. A tile
+  # with a `youtube:` line plays that video instead: `youtube` is the part
+  # of the video's address after "watch?v=", and `youtube_start` skips that
+  # many seconds in.
+  items:
+    - name: "reBot Arm B601 RS"
+      photo: "kit/arm.jpg"
+      caption: "reBot Arm B601 RS. One per team, with 48 V QDD motors and a 2.5 kg payload."
+      youtube: "qOhz4Im6hcM"         # Seeed Studio's gravity compensation demo
+    - name: "Leader arm"
+      photo: "kit/leader-arm.jpg"
+      caption: "Leader arm: StarAI Arm Violin. One per team, for teleoperation and imitation learning."
+      credit: "Image: Seeed Studio"
+      # Imitation learning: move the leader arm by hand and the follower arm
+      # copies you. Made from the original clip in ../content/imitation-robot.mp4.
+      video: "kit/imitation.mp4"
+      poster: "kit/imitation.jpg"
+      # For reference: Seeed's StarAI arm video is youtube pPusiho4JLQ (from
+      # 5 s), and its product page is
+      # https://www.seeedstudio.com/StarAi-Arm-Violin-p-6571.html
+    - name: "UVC Camera"
+      photo: "kit/camera.jpg"
+      caption: "UVC camera: an Arducam USB camera on a small stand, for the robot's eyes."
+      credit: "Image: Arducam, via Core Electronics"
+
+# ---- Agenda -----------------------------------------------------------------
+#  From the event's Luma page (the Register link). One row per item:
+#     when   the time, in the left column
+#     what   what happens
+#     note   optional, a smaller line under it
+#  Keep it to about four rows a day so the card fits a phone screen.
+agenda:
+  - day: "Friday, Nov. 20"
+    rows:
+      - { when: "6:00 PM", what: "Pre-hackathon setup", note: "Optional. Teams can come the night before to set up their arm." }
+  - day: "Saturday, Nov. 21"
+    rows:
+      - { when: "10:00 AM", what: "Hacking begins" }
+      - { when: "4:00 PM", what: "Open house and demos", note: "Teams show what they built. Open to everyone." }
+      - { when: "5:00 PM", what: "Wrap" }
+
+# ---- Tracks -----------------------------------------------------------------
+#  Topics a team can pick, shown under the agenda. Each is a Markdown file in
+#  content/tracks/: its first heading is the track's name, and the rest is
+#  shown when the track is tapped. Links in it open in a new tab.
+tracks:
+  title: "Tracks"
+  files:
+    - sim-to-real.md
+    - gravity-compensation.md
+    - object-tracking.md
+    - 3d-modeling.md

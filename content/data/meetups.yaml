@@ -1,0 +1,71 @@
+# =============================================================================
+#  Revolute: the Friday meetups (content/data/meetups.yaml)
+# =============================================================================
+#  Renders to /meetups/, from the Friday Meetups card on the homepage. The
+#  weekly reBot Arms Workshops and Hackathon Planning nights, upcoming then
+#  past, newest first. Each card opens its Luma page in the popup (`luma:`).
+#  An upcoming one drops to nowhere once its `date` has passed, so move it
+#  down to `events:` after the night. Posters are square files in
+#  content/images/events/ (about 360 px).
+# =============================================================================
+
+layout: events
+nav: events             # highlights Events in the bottom bar
+back: ""                # the back button leads home
+title: "Friday Meetups"
+description: "Revolute's Friday meetups at Fab Hub Kendall, Cambridge: reBot Arms Workshops and Hackathon Planning nights, 6:00 PM."
+
+upcoming:
+  - title: "reBot Arms Workshop #3"
+    sub: "Hack robotics with the Star Arm and reBot arms"
+    date: 2026-12-04
+    when: "Fri, Dec. 4, 2026 · 6:00 PM"
+    where: "Fab Hub Kendall, Cambridge"
+    photo: "events/workshop-3.jpg"
+    alt: "A blue print of a reBot arm on black"
+    luma:
+      url: "https://luma.com/db88bchk"
+      embed: "https://luma.com/embed/event/evt-I6liEQ6KFwvg73y/simple"
+      action: "Register on Luma"
+
+events:
+  - title: "Fall Hackathon Planning"
+    sub: "Planning the Thanksgivathon"
+    when: "Fri, Nov. 13, 2026 · 6:00 PM"
+    where: "Fab Hub Kendall, Cambridge"
+    photo: "events/planning-nov-13.jpg"
+    alt: "A hand holding a lit light bulb on red"
+    luma:
+      url: "https://luma.com/v2wk8ooy"
+      embed: "https://luma.com/embed/event/evt-mw8IEOcfJ4phLxU/simple"
+      action: "Open on Luma"
+  - title: "Fall Hackathon Planning"
+    sub: "Planning the Thanksgivathon"
+    when: "Fri, Nov. 6, 2026 · 6:00 PM"
+    where: "Fab Hub Kendall, Cambridge"
+    photo: "events/planning-nov-6.jpg"
+    alt: "A hand holding a lit light bulb on green"
+    luma:
+      url: "https://luma.com/zawcl8a8"
+      embed: "https://luma.com/embed/event/evt-9cZNiuL57cW7kFA/simple"
+      action: "Open on Luma"
+  - title: "reBot Arms Workshop #2"
+    sub: "Hands on with the reBot arms"
+    when: "Fri, Oct. 16, 2026 · 6:00 PM"
+    where: "Fab Hub Kendall, Cambridge"
+    photo: "events/workshop-2.jpg"
+    alt: "The poster for reBot Arms Workshop #2"
+    luma:
+      url: "https://luma.com/v07bw75c"
+      embed: "https://luma.com/embed/event/evt-qZIW6ZSK2pjJvi8/simple"
+      action: "Open on Luma"
+  - title: "reBot Arms Workshop"
+    sub: "Hands on with the reBot arms"
+    when: "Fri, Oct. 9, 2026 · 6:00 PM"
+    where: "Fab Hub Kendall, Cambridge"
+    photo: "events/workshop-1.jpg"
+    alt: "The poster for the first reBot Arms Workshop"
+    luma:
+      url: "https://luma.com/61s4kwai"
+      embed: "https://luma.com/embed/event/evt-MqCSTuliAjAPRXQ/simple"
+      action: "Open on Luma"

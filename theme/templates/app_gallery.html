@@ -1,18 +1,29 @@
 {% extends "app_base.html" %}
-{# Every photo and video, with three filters. Content: content/data/gallery.yaml.
-   The filters are plain links: the stylesheet hides the other kind when
-   #photos or #videos is the address's target. #}
+{# Every photo and video, filtered by event. Content: content/data/gallery.yaml.
+   The filters are plain links to anchors here (#v1-08, ...), and the
+   stylesheet hides the other events' tiles when one is the address's target
+   (one rule per event, written below). #}
 {% block main %}
 <div class="gal">
-  <span class="anchor" id="all"></span><span class="anchor" id="photos"></span><span class="anchor" id="videos"></span>
-  {{ ui.subnav([('all', 'All'), ('photos', 'Photos'), ('videos', 'Videos')], 'Filter', 'g-nav') }}
+  <span class="anchor" id="all"></span>
+  {% for t in page.tags %}<span class="anchor" id="{{ t.slug }}"></span>{% endfor %}
+  {% if page.tags %}<style>{% for t in page.tags %}.gal:has(#{{ t.slug }}:target) .tile:not([data-tag="{{ t.slug }}"]) { display: none; }{% endfor %}</style>{% endif %}
+  <nav class="subnav g-nav" aria-label="Event">
+    <a class="backb sq" href="{{ SITEURL }}/" data-back aria-label="Back">{{ ui.icon('left') }}</a>
+    <span class="g-set">
+      <a class="chip" href="#all" aria-current="true">All</a>
+      {% for t in page.tags %}
+      <span class="bar" aria-hidden="true">|</span><a class="chip" href="#{{ t.slug }}">{{ t.label|e }}</a>
+      {% endfor %}
+    </span>
+  </nav>
   <h1 class="vh">{{ page.title|e }}</h1>
   <div class="grid">
     {% for it in page['items'] %}
     {% if it.kind == 'photo' %}
-    <a class="tile" href="{{ SITEURL }}/images/{{ it.full }}" data-view="photo" data-kind="photo" data-group="gallery" data-thumb="{{ SITEURL }}/images/{{ it.src }}" data-credit="{{ it.credit|e }}"><img src="{{ SITEURL }}/images/{{ it.src }}" alt="{{ it.alt|e }}" loading="lazy" decoding="async"></a>
+    <a class="tile" href="{{ SITEURL }}/images/{{ it.full }}" data-view="photo" data-kind="photo" data-tag="{{ it.tag }}" data-group="gallery" data-thumb="{{ SITEURL }}/images/{{ it.src }}" data-credit="{{ it.credit|e }}"><img src="{{ SITEURL }}/images/{{ it.src }}" alt="{{ it.alt|e }}" loading="lazy" decoding="async"></a>
     {% else %}
-    <a class="tile" href="{{ SITEURL }}/images/{{ it.video }}" data-view="video" data-kind="video" data-group="gallery"{% if it.poster %} data-poster="{{ SITEURL }}/images/{{ it.poster }}"{% endif %} data-credit="{{ it.credit|replace('Photo:', 'Video:')|e }}">{% if it.poster %}<img src="{{ SITEURL }}/images/{{ it.poster }}" alt="{{ it.alt|e }}" loading="lazy" decoding="async">{% endif %}<span class="dur">{{ (it.duration or 'Video')|e }}</span></a>
+    <a class="tile" href="{{ SITEURL }}/images/{{ it.video }}" data-view="video" data-kind="video" data-tag="{{ it.tag }}" data-group="gallery"{% if it.poster %} data-poster="{{ SITEURL }}/images/{{ it.poster }}"{% endif %} data-credit="{{ it.credit|replace('Photo:', 'Video:')|e }}">{% if it.poster %}<img src="{{ SITEURL }}/images/{{ it.poster }}" alt="{{ it.alt|e }}" loading="lazy" decoding="async">{% endif %}<span class="dur">{{ (it.duration or 'Video')|e }}</span></a>
     {% endif %}
     {% endfor %}
   </div>

@@ -2,7 +2,7 @@
 #  Revolute: the Sponsorship page (content/data/sponsorship.yaml)
 # =============================================================================
 #  Renders to /sponsorship/. Plain text only, no HTML. It is reached from the
-#  Team tab on the Community page.
+#  Sponsors tab on the Community page. Two tabs: Tiers, Policies.
 # =============================================================================
 
 layout: sponsorship

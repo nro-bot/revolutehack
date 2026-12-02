@@ -1,0 +1,68 @@
+# =============================================================================
+#  Revolute v1.11 (content/data/v1.11.yaml)
+# =============================================================================
+#  Renders to /v1.11/, listed on the homepage. A header names the event, then
+#  four tabs: Entries, Agenda, Photos, About. Entries come from
+#  _projects.yaml when its `event` is this page's title; until then the tab
+#  says the entries are coming. Photos come from content/images/thanksgivathon.
+#  The event page as it was (tutorial, hardware, agenda) is v1.11-site.yaml,
+#  at /previous/v1.11/.
+# =============================================================================
+
+layout: previous
+nav: events             # highlights Events in the bottom bar
+back: ""                # where the back button leads: the events list, the homepage
+title: "Revolute v1.11"
+description: "Revolute Hackathon v1.11, the Thanksgivathon: Nov. 20–21, 2026 at FabLab Kendall, Cambridge. Entries, agenda and photos."
+
+# The header above the tabs.
+sub: "Thanksgivathon"
+dates: "Nov. 20–21, 2026 · FabLab Kendall, Cambridge"
+
+# ---- Entries ----------------------------------------------------------------
+#  From _projects-v1.11.yaml.
+
+# ---- Agenda -----------------------------------------------------------------
+agenda:
+  - day: Friday, Nov. 20
+    rows:
+    - {when: '6:00 PM', what: Pre-hackathon setup, note: Optional. Teams can come the night before to set up their arm.}
+  - day: Saturday, Nov. 21
+    rows:
+    - {when: '10:00 AM', what: Hacking begins}
+    - {when: '4:00 PM', what: Open house and demos, note: Teams show what they built. Open to everyone.}
+    - {when: '5:00 PM', what: Wrap}
+
+# ---- Photos -----------------------------------------------------------------
+#  A short strip taken from a gallery album (a folder in content/images/).
+#  `pick` lists the photos to show, in order, by any part of their filename.
+#  Captions and the credit for the album are written in gallery.yaml.
+photos:
+  folder: thanksgivathon
+  tag: "v1.11"          # the gallery filter the Gallery button opens
+  pick: [group, "213302153", IMG_9070, "214758019", IMG_9051, "211333928", IMG_9063, IMG_9059]
+  gallery_label: "Gallery"
+
+# ---- About ------------------------------------------------------------------
+facts:
+  - label: When
+    value: Nov. 20–21, 2026
+  - label: Where
+    value: FabLab Kendall
+    map:
+      title: FabLab Kendall
+      address: 325 Main St, Cambridge, MA 02142
+      embed: https://www.google.com/maps?q=FabLab%20Kendall%2C%20325%20Main%20St%2C%20Cambridge%2C%20MA%2002142&z=16&output=embed
+      url: https://www.google.com/maps/search/?api=1&query=FabLab+Kendall%2C+325+Main+St%2C+Cambridge%2C+MA+02142
+      apple_url: https://maps.apple.com/?q=FabLab+Kendall&address=325+Main+St%2C+Cambridge%2C+MA+02142
+  - label: Theme
+    value: Thanksgivathon
+    wide: true
+
+thanks: []
+
+# No Links section. The event's name in the header opens its Luma page:
+luma:
+  url: "https://luma.com/yiif4l7u"
+  embed: "https://luma.com/embed/event/evt-8DHK4DgRL2Xuvoc/simple"
+  action: "Open on Luma"

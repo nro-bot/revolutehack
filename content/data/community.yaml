@@ -30,11 +30,47 @@ events:
     title: "Revolute Thanksgivathon 2026"
     host: "Revolute, on Luma · Nov. 20–21"
     register: true
+  - date: 2026-11-12
+    title: "Board game night with the robotics community"
+    host: "Board Game Night Working Group, at Tutor Intelligence, Watertown · 6:30 PM"
+    url: "https://boardgamenightwg.com/boston/"
+    embed: "https://boardgamenightwg.com/boston/"
+  - date: 2026-12-04
+    title: "Revolute reBot Arms Workshop #3"
+    host: "Revolute, at Fab Hub Kendall · 6:00 PM"
+    register: true
   - date: 2026-12-10
     title: "Addisu Taddese: Robotics in the Real World"
     host: "Boston Robot Hackers"
     url: "https://bostonrobothackers.com/news/30-december-talk-announcement.html"
     embed: "https://bostonrobothackers.com/news/30-december-talk-announcement.html"
+
+# ---- Sponsors ---------------------------------------------------------------
+#  The Sponsors tab: who backs Revolute, by group, each a row of logos. A logo is a
+#  file in content/images/ (png or svg); `sub` is a small line under it.
+sponsors_intro: "Revolute is made possible by its sponsors and partners. Interested in joining them? See the sponsorship tiers."
+sponsors:
+  - label: "Sponsored by"
+    logos:
+      - img: "seeedstudio.png"
+        alt: "Seeed Studio"
+        url: "https://www.seeedstudio.com/"
+      - img: "minoic_logo.svg"
+        alt: "Minoic Intelligence"
+        url: "https://minoic.ai/"
+  - label: "Hosted by"
+    logos:
+      - img: "fabfoundation.png"
+        alt: "Fab Foundation"
+        url: "https://fabfoundation.org/"
+        sub: "FabLab Kendall"
+  - label: "Partners"
+    logos:
+      - img: "miters.svg"
+        alt: "MITERS"
+        url: "https://miters.mit.edu/"
+        sub: "Boston Robot Hackers"
+
 
 # ---- Affiliates -------------------------------------------------------------
 #  Each card opens the group's site in a popup. `embed` is the address shown
@@ -92,6 +128,11 @@ team:
       photo: "team/siddhi.jpg"
       url: "https://siddhimore.netlify.app/"
       bio: "Robotics Grad @ Northeastern. Building robots. Making art. Always creating :)"
+    - name: "Mark Robinson"
+      role: "Volunteer"
+      title: "Tutorial Tinkerer"
+      url: "https://www.linkedin.com/in/mialbro/"
+      bio: "Master's in RBE @ WPI. ML Researcher @ KRI."
     - name: "Joseph Selvaraaj"
       role: "Volunteer"
       title: "Robotics Enthusiast"

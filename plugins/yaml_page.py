@@ -43,7 +43,7 @@ VIDEO_EXTS = {".mp4", ".mov", ".webm", ".m4v"}
 WEB_MAX_PX = 1800  # longest side of the popup copy of a gallery photo
 THUMB_MAX_PX = 640  # longest side of the grid thumbnail
 GITHUB_FILE_LIMIT = 100 * 1024 * 1024
-APP_LAYOUTS = {"upcoming", "previous", "gallery", "community", "sponsorship"}
+APP_LAYOUTS = {"upcoming", "events", "previous", "gallery", "community", "sponsorship"}
 # GitHub-style alerts in the tutorial files: "> [!CAUTION]" and so on.
 ALERT = re.compile(r"^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*\n((?:>.*\n?)*)", re.M)
 
@@ -70,7 +70,10 @@ class YamlPageGenerator(Generator):
 
         self.site = data_file("_site.yaml")
         self._prepare_social(self.site)
-        self.projects = self._prepare_projects(data_file("_projects.yaml"))
+        # One entries file per hackathon: _projects.yaml, _projects-v1.11.yaml, ...
+        self.project_sets = [self._prepare_projects(_load(os.path.join(data_dir, name)))
+                             for name in sorted(os.listdir(data_dir)) if name.startswith("_projects") and name.endswith(".yaml")]
+        self.projects = {"projects": [p for s in self.project_sets for p in s.get("projects", [])]}
         self.tutorial = data_file("_tutorial.yaml")
         self._prepare_tutorial(self.tutorial)
 
@@ -82,7 +85,8 @@ class YamlPageGenerator(Generator):
         for slug, data in raw.items():
             data["slug"] = slug
             data["is_home"] = slug == "page"
-            output_name = "index.html" if data["is_home"] else f"{slug}/index.html"
+            output_name = data.get("path") or ("index.html" if data["is_home"] else f"{slug}/index.html")
+            data["url_path"] = output_name.removesuffix("index.html")
             layout = data.get("layout")
             if layout in APP_LAYOUTS:
                 self._prepare_app_page(data, raw)
@@ -107,7 +111,7 @@ class YamlPageGenerator(Generator):
         # Every site the pages may load in a frame, for the Content Security
         # Policy: anything named `embed` or `map_embed` in the data files.
         origins = set()
-        self._collect_origins([self.site, self.projects, raw], origins)
+        self._collect_origins([self.site, *self.project_sets, raw], origins)
         self.site["frame_origins"] = sorted(origins)
 
     # ---- app pages -------------------------------------------------------
@@ -313,6 +317,8 @@ class YamlPageGenerator(Generator):
         """Fill in each project's poster, optional preview clip, and neighbours."""
         projects = data.get("projects") or []
         for i, project in enumerate(projects):
+            project["event"] = data.get("event", "")
+            project["event_page"] = data.get("event_page", "")
             folder = os.path.join(self.path, "images", "projects", project["slug"])
             project["poster"] = f"projects/{project['slug']}/poster.jpg"
             self._add_youtube(project)
@@ -343,19 +349,40 @@ class YamlPageGenerator(Generator):
             tracks_dir = os.path.join(self.path, "tracks")
             files = (data.get("tracks") or {}).get("files") or []
             data["tracks_data"] = [t for t in (self._read_doc(tracks_dir, str(f), "page.yaml") for f in files) if t]
+        elif layout == "events":
+            # Upcoming events drop off once their day has passed.
+            today = datetime.date.today()
+            data["upcoming"] = [e for e in data.get("upcoming") or [] if self._event_date(e) >= today]
+            # The event cards: each photo gets a thumbnail, made at build time.
+            for event in (data["upcoming"] or []) + (data.get("events") or []):
+                if event.get("photo"):
+                    src = os.path.join(self.path, "images", event["photo"])
+                    stem = re.sub(r"[^A-Za-z0-9_-]+", "-", os.path.splitext(os.path.basename(event["photo"]))[0]).strip("-")
+                    event["thumb"] = f"previous/thumb/{stem}.jpg"
+                    self.gallery_jobs.append((src, event["thumb"], THUMB_MAX_PX))
         elif layout == "previous":
+            # The entries, when _projects.yaml is this event's.
+            data["entries"] = next((s.get("projects", []) for s in self.project_sets if s.get("event") == data.get("title")), [])
             photos = data.get("photos") or {}
             if photos.get("folder"):
                 items = [i for i in self._collect_gallery(photos["folder"], photos) if i["kind"] == "photo"]
-                picks = photos.get("pick")
+                picks = [str(p) for p in photos.get("pick") or []]  # a bare number is a fragment too
                 if picks:
                     items = [next(i for i in items if p in i["name"]) for p in picks if any(p in i["name"] for i in items)]
                 data["photo_items"] = items[: photos.get("count", 8)]
         elif layout == "gallery":
             items = []
+            tags = []
             for album in data.get("albums") or []:
-                items += self._collect_gallery(album["folder"], album)
+                tag = album.get("tag")
+                slug = re.sub(r"[^a-z0-9]+", "-", str(tag).lower()).strip("-") if tag else ""
+                if tag and slug not in [t["slug"] for t in tags]:
+                    tags.append({"slug": slug, "label": tag})
+                for item in self._collect_gallery(album["folder"], album):
+                    item["tag"] = slug
+                    items.append(item)
             data["items"] = items
+            data["tags"] = tags
         elif layout == "community":
             for person in (data.get("team") or {}).get("people") or []:
                 parts = person["name"].split()
@@ -458,7 +485,7 @@ class YamlPageGenerator(Generator):
           meta     {name fragment: {caption: ..., duration: ...}}
         """
         options = options or {}
-        meta = options.get("meta") or {}
+        meta = {str(k): v for k, v in (options.get("meta") or {}).items()}  # keys may be bare numbers
         src_dir = os.path.join(self.path, "images", folder)
         items = []
         for name in sorted(os.listdir(src_dir)):
@@ -496,7 +523,7 @@ class YamlPageGenerator(Generator):
                 self.gallery_jobs.append((src, item["video"], None))
             items.append(item)
 
-        first = options.get("first") or []
+        first = [str(f) for f in options.get("first") or []]
 
         def rank(item):
             for position, fragment in enumerate(first):
@@ -531,7 +558,6 @@ class YamlPageGenerator(Generator):
                     "page": data,
                     "site": self.site,
                     "projects": self.projects.get("projects", []),
-                    "projects_event": self.projects.get("event", ""),
                     "tutorial": self.tutorial,
                 },
                 relative_urls=self.settings["RELATIVE_URLS"],

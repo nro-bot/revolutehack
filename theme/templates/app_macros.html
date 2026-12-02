@@ -47,7 +47,16 @@
    `tabs` is a list of (id, label). Each id is the id of a panel on the page. #}
 {% macro subnav(tabs, label='Sections', class_name='') %}
 <nav class="subnav{% if class_name %} {{ class_name }}{% endif %}" aria-label="{{ label }}">
-  <a class="backb sq" href="{{ SITEURL }}/" data-back aria-label="Back">{{ icon('left') }}</a>
+  <a class="backb sq" href="{{ SITEURL }}/{{ page.back or '' }}" data-back aria-label="Back">{{ icon('left') }}</a>
+  {% for id, text in tabs %}
+  <a class="chip" href="#{{ id }}"{% if loop.first %} aria-current="true"{% endif %}>{{ text|e }}</a>
+  {% endfor %}
+</nav>
+{% endmacro %}
+
+{# A row of tabs on its own, under a heading, with no back button. #}
+{% macro tabrow(tabs, label='Sections') %}
+<nav class="subnav tabrow" aria-label="{{ label }}">
   {% for id, text in tabs %}
   <a class="chip" href="#{{ id }}"{% if loop.first %} aria-current="true"{% endif %}>{{ text|e }}</a>
   {% endfor %}
@@ -92,14 +101,12 @@
     <img src="{{ SITEURL }}/images/{{ p.poster }}" alt="{{ p.alt|e }}" loading="lazy" decoding="async">
     {% if p.preview %}
     <video src="{{ SITEURL }}/images/{{ p.preview }}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-    <span class="pv">Preview</span>
     {% endif %}
   </span>
   <span class="body">
     <span class="win-name">{{ p.name|e }}</span>
     <span class="team">{{ p.team|join(', ')|e }}</span>
-    <span class="tag">{{ p.tagline|e }}</span>
-    <span class="go">Open</span>
+    {% if p.tagline %}<span class="tag">{{ p.tagline|e }}</span>{% endif %}
   </span>
 </a>
 {% endmacro %}

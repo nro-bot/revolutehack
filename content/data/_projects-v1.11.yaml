@@ -1,0 +1,52 @@
+# =============================================================================
+#  Revolute v1.11: hackathon entries (content/data/_projects-v1.11.yaml)
+# =============================================================================
+#  Same shape as _projects.yaml. Each entry appears under Entries on /v1.11/
+#  and gets its own page at /projects/<slug>/. Media for an entry lives in
+#  content/images/projects/<slug>/: poster.jpg and preview.mp4 (a silent
+#  8 second loop, cut from the demo recording).
+#
+#  To fill in: each entry's name and GitHub link. The `youtube` ids are the
+#  demo recordings on the Revolute Hackathon channel; the taglines and
+#  `about` text are written from them.
+# =============================================================================
+
+event: "Revolute v1.11"
+event_page: "v1.11/"
+
+projects:
+  - slug: v1-11-entry-1
+    name: "Entry #1"
+    tagline: "A reBot arm that plays the xylophone."
+    team: ["Raj Harshit Srirangam"]
+    alt: "A demo from Revolute v1.11"
+    youtube: "GvLPlpm_ods"
+    github: "https://github.com/orgs/Revolute-Hackathon"
+    about: "A gravity-compensation mode lets the arm be moved by hand, so one strike on a key was recorded that way instead of with a leader arm. Claude turned that recording into a parameterized striking path, an overhead camera found every key, and the arm repeats the motion at each one. Timing is the hard part, which is why this is a modelled path rather than a learned policy."
+
+  - slug: v1-11-entry-2
+    name: "Entry #2"
+    tagline: "Teleoperation with VR controllers, to collect data for a policy."
+    team: ["Paul Gesel", "Rithvik Shivva", "Satvik Tajane"]
+    alt: "A demo from Revolute v1.11"
+    youtube: "utc4JxYIQs4"
+    github: "https://github.com/orgs/Revolute-Hackathon"
+    about: "With no leader arm, the team tracked Oculus controllers in 3D and drove the arm through inverse kinematics, with start and end buttons so only real demonstrations get recorded. They collected about ten demonstrations of a coffee-making task, converted the ROS bags to the LeRobot format, and started training SmolVLA. Training was still running at demo time."
+
+  - slug: v1-11-entry-3
+    name: "Entry #3"
+    tagline: "A pick-and-place arm you can phone."
+    team: ["Sreenidhi Ramani", "Jaydip Dungarani"]
+    alt: "A demo from Revolute v1.11"
+    youtube: "R5E4dYnZCoA"
+    github: "https://github.com/orgs/Revolute-Hackathon"
+    about: "Built with health care in mind, where a patient or a surgeon might ask for an item: pick one from a dashboard and the arm fetches it to a plate, with a camera checking the result and retrying if it missed. For places with no internet, the team added a phone line: call the arm, ask for an item, and a voice agent queues it. Cartesia handles the voice, Claude Opus makes the decisions, and a Cloudflare tunnel joins them to the dashboard."
+
+  - slug: v1-11-entry-4
+    name: "Entry #4"
+    tagline: "Tell the arm what to pick up, in plain language."
+    team: ["Pang Pulkes", "Tatjana Hoesch", "Branden Morioka", "Meg Saksiriwatekul"]
+    alt: "A demo from Revolute v1.11"
+    youtube: "6HzbNt_rAvY"
+    github: "https://github.com/orgs/Revolute-Hackathon"
+    about: "A chat interface to the arm, with no vision model and no training. A photo from the camera gives the position, colour and orientation of the highlighters on the table, and an LLM writes the code that moves the arm to them. A four-point calibration routine maps the image onto the table. Ask for the pink one and then the blue one in the box, and it does them in order, from wherever they are."

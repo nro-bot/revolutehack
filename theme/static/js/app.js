@@ -386,17 +386,14 @@ for (const button of $$('[data-copy]')) {
   });
 }
 
-// The back button on the page does what the browser's own back button does.
-// When the browser has nowhere to go back to (the page was opened from a
-// link or a bookmark), it follows its own link instead: a project goes to
-// the Previous page, and other pages go to the homepage. On the homepage
-// itself there is then nowhere to go, so it is dimmed.
-function canGoBack() {
-  return window.navigation?.canGoBack ?? history.length > 1;
-}
+// The back button on a page leads one level up: an event's page to the
+// list of events, a project to its event, every other page to the homepage.
+// It is a plain link to that page, never the browser's history, so clicking
+// through a page's tabs first does not change where it goes. On the homepage
+// there is nowhere up to go, so it is dimmed.
 function syncBack() {
-  const onHome = document.body.classList.contains('page-upcoming');
-  for (const back of $$('[data-back]')) back.setAttribute('aria-disabled', String(onHome && !canGoBack()));
+  const onHome = document.body.classList.contains('home');
+  for (const back of $$('[data-back]')) back.setAttribute('aria-disabled', String(onHome));
 }
 
 // Camera settings in the tutorial's commands: the camera's Id and rotation
@@ -558,13 +555,8 @@ document.addEventListener('click', (event) => {
     event.preventDefault();
     show(link);
     if (!viewer.open) viewer.showModal();
-  } else if (link.hasAttribute('data-back')) {
-    // Decided now, not when the page loaded: see the note on pages loaded
-    // ahead of time, below.
-    if (canGoBack()) {
-      event.preventDefault();
-      history.back();
-    }
+  } else if (link.hasAttribute('data-back') && link.getAttribute('aria-disabled') === 'true') {
+    event.preventDefault();
   }
 });
 

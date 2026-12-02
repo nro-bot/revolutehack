@@ -6,21 +6,32 @@
    app.js moves between them; without it the pages stack under the list. #}
 {% block main %}
 <div class="sheet panels fit">
+  {% if not page.coming_soon %}
   {{ ui.subnav([('overview', 'Overview'), ('tutorial', 'Tutorial'), ('hardware', 'Hardware'), ('agenda', 'Agenda')]) }}
+  {% endif %}
   <div class="one">
     <div class="logo">{{ ui.mark() }}<b>{{ site.name|e }}</b><span class="tagline">{{ site.tagline|map('e')|join('<br>') }}</span></div>
 
     <section class="panel" id="overview" aria-label="Overview">
       <div class="card big lead">
+        {% set fit = ' class="contain"' if page.photo.fit == 'contain' else '' %}
+        {% set bg = (' style="background:' ~ page.photo.bg ~ '"') if page.photo.bg else '' %}
+        {% if page.past or (page.coming_soon and not page.register) %}
+        <div class="cmedia"{{ bg }}><img{{ fit }} src="{{ SITEURL }}/images/{{ page.photo.src }}" alt="{{ page.photo.alt|e }}" fetchpriority="high" decoding="async"></div>
+        {% else %}
         {# The photo opens the Register popup, like the button under it. #}
-        <a class="cmedia" href="{{ site.register.url|e }}" target="_blank" rel="noopener" {{ ui.pop(site.register.title, site.register.about, site.register.embed, site.register.action) }}><img src="{{ SITEURL }}/images/{{ page.photo.src }}" alt="{{ page.photo.alt|e }}" fetchpriority="high" decoding="async"><span class="vh">{{ site.register.label|e }}</span></a>
+        <a class="cmedia" href="{{ site.register.url|e }}" target="_blank" rel="noopener"{{ bg }} {{ ui.pop(site.register.title, site.register.about, site.register.embed, site.register.action) }}><img{{ fit }} src="{{ SITEURL }}/images/{{ page.photo.src }}" alt="{{ page.photo.alt|e }}" fetchpriority="high" decoding="async"><span class="vh">{{ site.register.label|e }}</span></a>
+        {% endif %}
         {% if page.kicker %}<p class="kick">{{ page.kicker|e }}</p>{% endif %}
         <h1 class="ev">{{ page.title|e }}</h1>
         {{ ui.facts(page.facts) }}
+        {% if not page.past and (not page.coming_soon or page.register) %}
         {{ ui.register('btn hi') }}
+        {% endif %}
       </div>
     </section>
 
+    {% if not page.coming_soon %}
     <section class="panel" id="tutorial" aria-label="Tutorials">
       <div class="card big tcard" id="tcard">
         <h2 class="ch">{{ tutorial.title|e }}</h2>
@@ -85,6 +96,7 @@
         {% endif %}
       </div>
     </section>
+    {% endif %}
 
   </div>
 </div>

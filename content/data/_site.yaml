@@ -33,8 +33,8 @@ email: "revolutehack@gmail.com"
 #          event's manage page, under More, "Embed Registration Button".
 register:
   label: "Register"
-  url: "https://luma.com/yiif4l7u"
-  embed: "https://luma.com/embed/event/evt-8DHK4DgRL2Xuvoc/simple"
+  url: "https://luma.com/db88bchk"
+  embed: "https://luma.com/embed/event/evt-I6liEQ6KFwvg73y/simple"
   title: "Register on Luma"
   about: "Luma's sign-up page for the event loads here."
   # No `action:` line, so the popup has no button under the Luma page. Add
@@ -43,8 +43,8 @@ register:
 # The bottom bar. `path` is the page's address ("" is the homepage).
 # `icon` is one of the drawings in theme/templates/app_macros.html.
 nav:
-  - { id: upcoming,  label: "Upcoming",  path: "",           icon: cal }
-  - { id: previous,  label: "Previous",  path: "previous/",  icon: cup }
+  - { id: upcoming,  label: "Upcoming",  path: "upcoming/",  icon: cal }
+  - { id: events,    label: "Events",    path: "",           icon: cup }
   - { id: gallery,   label: "Gallery",   path: "gallery/",   icon: pic }
   - { id: community, label: "Community", path: "community/", icon: ppl }
 
@@ -87,6 +87,18 @@ social:
     # An event moves from Upcoming to Past the next time the site is built
     # after its date.
     events:
+      - title: "Revolute reBot Arms Workshop #3"
+        date: 2026-12-04
+        time: "6:00 PM"
+        photo: "events/workshop-3.jpg"
+        url: "https://luma.com/db88bchk"
+        embed: "https://luma.com/embed/event/evt-I6liEQ6KFwvg73y/simple"
+      - title: "Revolute v1.11: Physical AI Hackathon"
+        date: 2026-11-20
+        time: "6:00 PM"
+        photo: "app/v1.11.jpg"
+        url: "https://luma.com/yiif4l7u"
+        embed: "https://luma.com/embed/event/evt-8DHK4DgRL2Xuvoc/simple"
       - title: "Revolute Fall Hackathon Planning"
         date: 2026-11-13
         time: "6:00 PM"

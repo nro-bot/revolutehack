@@ -1,9 +1,9 @@
 {% extends "app_base.html" %}
-{# Social accounts, events, affiliates and the team.
+{# Social accounts, events, sponsors, affiliates and the team.
    Content: content/data/community.yaml and the `social` list in _site.yaml. #}
 {% block main %}
 <div class="sheet panels">
-  {{ ui.subnav([('social', 'Social'), ('events', 'Events'), ('affiliates', 'Affiliates'), ('team', 'Team')]) }}
+  {{ ui.subnav([('social', 'Social'), ('events', 'Events'), ('sponsors', 'Sponsors'), ('affiliates', 'Affiliates'), ('team', 'Team')]) }}
   <h1 class="vh">{{ page.title|e }}</h1>
 
   <section class="panel" id="social" aria-label="Social media">
@@ -36,6 +36,24 @@
     {% else %}
     <p>Nothing on the calendar right now. Follow us on Luma to hear about the next one.</p>
     {% endif %}
+  </section>
+
+  <section class="panel" id="sponsors" aria-label="Sponsors">
+    <p class="lede">{{ page.sponsors_intro|e }}</p>
+    {% for group in page.sponsors %}
+    <section class="sec">
+      <h2 class="lab">{{ group.label|e }}</h2>
+      <div class="logos">
+        {% for logo in group.logos %}
+        <a class="slogo" href="{{ logo.url|e }}" target="_blank" rel="noopener">
+          <img src="{{ SITEURL }}/images/{{ logo.img }}" alt="{{ logo.alt|e }}" loading="lazy" decoding="async">
+          {% if logo.sub %}<small>{{ logo.sub|e }}</small>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    <div><a class="btn" href="{{ SITEURL }}/sponsorship/">Sponsorship tiers</a></div>
   </section>
 
   <section class="panel" id="affiliates" aria-label="Affiliates">
