@@ -20,7 +20,7 @@
     </div>
     {% endif %}
   </header>
-  {{ ui.tabrow([('entries', 'Entries'), ('agenda', 'Agenda'), ('photos', 'Photos'), ('about', 'About')]) }}
+  {{ ui.tabrow([('entries', 'Entries')] + ([('tutorial', 'Tutorial')] if page.tutorial else []) + [('agenda', 'Agenda'), ('photos', 'Photos'), ('about', 'About')]) }}
 
   <section class="panel" id="entries" aria-label="All entries">
     {% if page.entries %}
@@ -31,6 +31,12 @@
     <p class="soon">{{ (page.entries_note or 'The entries are coming soon.')|e }}</p>
     {% endif %}
   </section>
+
+  {% if page.tutorial %}
+  <section class="panel" id="tutorial" aria-label="Tutorials">
+    {{ ui.tutorial_card(tutorial) }}
+  </section>
+  {% endif %}
 
   <section class="panel" id="agenda" aria-label="Agenda">
     {{ ui.agenda(page.agenda) }}

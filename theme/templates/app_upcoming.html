@@ -33,27 +33,7 @@
 
     {% if not page.coming_soon %}
     <section class="panel" id="tutorial" aria-label="Tutorials">
-      <div class="card big tcard" id="tcard">
-        <h2 class="ch">{{ tutorial.title|e }}</h2>
-        {{ ui.tutorial_steps(tutorial.groups, tutorial.about) }}
-        <div class="tpanel">
-          <div class="thead">
-            <a class="backb" href="#tutorial">{{ ui.icon('left') }}<span>Back</span></a>
-            <nav class="strip" aria-label="Steps">
-              {% for pg in tutorial.pages %}<a class="tchip" href="#{{ pg.id }}">{% if pg.label %}{{ pg.label }}. {% endif %}{{ pg.title|e }}</a>{% endfor %}
-            </nav>
-          </div>
-          <div class="tview">
-            <div class="ttrack">
-              {% for pg in tutorial.pages %}
-              {# Built from the Markdown file, so not escaped here. #}
-              <article class="tpage" id="{{ pg.id }}" aria-label="{{ pg.title|e }}" data-tab="tutorial"><div class="md">{{ pg.html }}</div></article>
-              {% endfor %}
-            </div>
-          </div>
-          {{ ui.tutorial_source(tutorial.source) }}
-        </div>
-      </div>
+      {{ ui.tutorial_card(tutorial) }}
     </section>
 
     <section class="panel" id="hardware" aria-label="Hardware">

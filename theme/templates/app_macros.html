@@ -54,6 +54,33 @@
 </nav>
 {% endmacro %}
 
+{# The tutorial card: the list of steps, and the steps' pages side by side
+   in one panel. The address (#tutorial-<name>) says which page shows;
+   app.js moves between them. Used on the event page and the v1.11 page. #}
+{% macro tutorial_card(tutorial) %}
+<div class="card big tcard" id="tcard">
+  <h2 class="ch">{{ tutorial.title|e }}</h2>
+  {{ tutorial_steps(tutorial.groups, tutorial.about) }}
+  <div class="tpanel">
+    <div class="thead">
+      <a class="backb" href="#tutorial">{{ icon('left') }}<span>Back</span></a>
+      <nav class="strip" aria-label="Steps">
+        {% for pg in tutorial.pages %}<a class="tchip" href="#{{ pg.id }}">{% if pg.label %}{{ pg.label }}. {% endif %}{{ pg.title|e }}</a>{% endfor %}
+      </nav>
+    </div>
+    <div class="tview">
+      <div class="ttrack">
+        {% for pg in tutorial.pages %}
+        {# Built from the Markdown file, so not escaped here. #}
+        <article class="tpage" id="{{ pg.id }}" aria-label="{{ pg.title|e }}" data-tab="tutorial"><div class="md">{{ pg.html }}</div></article>
+        {% endfor %}
+      </div>
+    </div>
+    {{ tutorial_source(tutorial.source) }}
+  </div>
+</div>
+{% endmacro %}
+
 {# A row of tabs on its own, under a heading, with no back button. #}
 {% macro tabrow(tabs, label='Sections') %}
 <nav class="subnav tabrow" aria-label="{{ label }}">
