@@ -1,0 +1,32 @@
+# =============================================================================
+#  Revolute: the hackathons (content/data/hackathons.yaml)
+# =============================================================================
+#  Renders to /hackathons/, from the Hackathons card on the Events page. One
+#  card per hackathon, newest first, each leading to the event's own page
+#  (v1.11.yaml, v1.08.yaml). An upcoming one goes under `upcoming:` with a
+#  `date`, and drops off that list once the date has passed.
+# =============================================================================
+
+layout: events
+nav: events             # highlights Events in the bottom bar
+back: "events/"         # the back button leads to the events list
+title: "Hackathons"
+description: "Revolute's hackathons: v1.11, the Thanksgivathon, and v1.08, cooking with robot arms. Entries, agendas and photos."
+
+upcoming: []
+
+events:
+  - title: "Revolute v1.11"
+    sub: "Thanksgivathon"
+    when: "Nov. 20–21, 2026"
+    where: "FabLab Kendall, Cambridge"
+    photo: "app/v1.11.jpg"
+    alt: "Everyone at Revolute v1.11 in one group photo"
+    url: "/v1.11/"
+  - title: "Revolute v1.08"
+    sub: "Cooking with robot arms"
+    when: "Aug. 1–2, 2026"
+    where: "FabLab Kendall, Cambridge"
+    photo: "hackday/2026-08-02_16-54-21-DSC02691.jpg"
+    alt: "Everyone at Revolute Hackathon v1.08 in one group photo"
+    url: "/v1.08/"

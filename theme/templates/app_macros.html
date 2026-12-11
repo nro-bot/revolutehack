@@ -8,6 +8,7 @@
 {# Line icons, drawn on a 24 x 24 grid. Add a name here to use it as an
    `icon:` in _site.yaml. #}
 {% set ICONS = {
+  'book': '<path d="M12 6.5c-1.6-1.4-3.8-2-6.5-2H4v13h1.5c2.7 0 4.9.6 6.5 2 1.6-1.4 3.8-2 6.5-2H20v-13h-1.5c-2.7 0-4.9.6-6.5 2zm0 0v13"/>',
   'cal':  '<rect x="3.5" y="5.5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   'cup':  '<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8.5 20h7M9.5 17h5"/>',
   'pic':  '<rect x="3.5" y="5" width="17" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>',
@@ -52,6 +53,33 @@
   <a class="chip" href="#{{ id }}"{% if loop.first %} aria-current="true"{% endif %}>{{ text|e }}</a>
   {% endfor %}
 </nav>
+{% endmacro %}
+
+{# The tutorial card: the list of steps, and the steps' pages side by side
+   in one panel. The address (#tutorial-<name>) says which page shows;
+   app.js moves between them. Used on the event page and the v1.11 page. #}
+{% macro tutorial_card(tutorial) %}
+<div class="card big tcard" id="tcard">
+  <h2 class="ch">{{ tutorial.title|e }}</h2>
+  {{ tutorial_steps(tutorial.groups, tutorial.about) }}
+  <div class="tpanel">
+    <div class="thead">
+      <a class="backb" href="#tutorial">{{ icon('left') }}<span>Back</span></a>
+      <nav class="strip" aria-label="Steps">
+        {% for pg in tutorial.pages %}<a class="tchip" href="#{{ pg.id }}">{% if pg.label %}{{ pg.label }}. {% endif %}{{ pg.title|e }}</a>{% endfor %}
+      </nav>
+    </div>
+    <div class="tview">
+      <div class="ttrack">
+        {% for pg in tutorial.pages %}
+        {# Built from the Markdown file, so not escaped here. #}
+        <article class="tpage" id="{{ pg.id }}" aria-label="{{ pg.title|e }}" data-tab="tutorial"><div class="md">{{ pg.html }}</div></article>
+        {% endfor %}
+      </div>
+    </div>
+    {{ tutorial_source(tutorial.source) }}
+  </div>
+</div>
 {% endmacro %}
 
 {# A row of tabs on its own, under a heading, with no back button. #}
