@@ -2,7 +2,8 @@
 #  Revolute: the events (content/data/events.yaml)
 # =============================================================================
 #  Renders to /events/ (Events in the bottom bar). Two headings: Upcoming, then
-#  Past. A card leads to the event's own page (`url`, a page of the site),
+#  Past, where the hackathons are one card (hackathons.yaml) and the weekly
+#  meetups another (meetups.yaml). A card leads to the event's own page (`url`, a page of the site),
 #  opens its Luma page in the popup (`luma:` with the page's embed address),
 #  or opens the Luma profile's list of events (`opens: luma`). `photo` is a
 #  file in content/images/ (a thumbnail is made at build time).
@@ -28,20 +29,13 @@ upcoming:
       action: "Register on Luma"
 
 events:
-  - title: "Revolute v1.11"
-    sub: "Thanksgivathon"
-    when: "Nov. 20–21, 2026"
+  - title: "Hackathons"
+    sub: "Revolute v1.11 · Revolute v1.08"
+    when: "Two weekends a year"
     where: "FabLab Kendall, Cambridge"
     photo: "app/v1.11.jpg"
     alt: "Everyone at Revolute v1.11 in one group photo"
-    url: "/v1.11/"
-  - title: "Revolute v1.08"
-    sub: "Cooking with robot arms"
-    when: "Aug. 1–2, 2026"
-    where: "FabLab Kendall, Cambridge"
-    photo: "hackday/2026-08-02_16-54-21-DSC02691.jpg"
-    alt: "Everyone at Revolute Hackathon v1.08 in one group photo"
-    url: "/v1.08/"
+    url: "/hackathons/"
   - title: "Weekly Meetups"
     sub: "reBot Arms Workshops · Hackathon Planning"
     when: "Fridays, 6:00 PM"

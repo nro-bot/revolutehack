@@ -33,6 +33,7 @@ page with its own address.
 | `content/data/page.yaml`        | `/`                  | The next event, or a coming-soon card (the homepage)        |
 | `content/data/events.yaml`      | `/events/`           | Events: a card per hackathon, upcoming then past            |
 | `content/data/tutorials.yaml`   | `/tutorials/`        | The reBot setup tutorials, from `_tutorial.yaml`            |
+| `content/data/hackathons.yaml`  | `/hackathons/`       | The hackathons: a card per event, from the Events page      |
 | `content/data/meetups.yaml`     | `/meetups/`          | The weekly meetups: workshops and planning nights           |
 | `content/data/v1.08.yaml`       | `/v1.08/`            | Revolute v1.08: Entries, Agenda, Photos, About              |
 | `content/data/v1.11.yaml`       | `/v1.11/`            | Revolute v1.11: Entries, Agenda, Photos, About              |
