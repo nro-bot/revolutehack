@@ -1,0 +1,15 @@
+{% extends "app_base.html" %}
+{# The tutorials: one card, sized to fit the screen, with the steps from
+   content/data/_tutorial.yaml. The address (#tutorial-<name>) says which
+   step shows. Content: content/data/tutorials.yaml. #}
+{% block main %}
+<div class="sheet panels fit">
+  {{ ui.subnav([]) }}
+  <div class="one">
+    <h1 class="vh">{{ page.title|e }}</h1>
+    <section class="panel" id="tutorial" aria-label="Tutorials">
+      {{ ui.tutorial_card(tutorial) }}
+    </section>
+  </div>
+</div>
+{% endblock %}

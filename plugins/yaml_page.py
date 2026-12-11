@@ -44,7 +44,7 @@ VIDEO_EXTS = {".mp4", ".mov", ".webm", ".m4v"}
 WEB_MAX_PX = 1800  # longest side of the popup copy of a gallery photo
 THUMB_MAX_PX = 640  # longest side of the grid thumbnail
 GITHUB_FILE_LIMIT = 100 * 1024 * 1024
-APP_LAYOUTS = {"upcoming", "events", "previous", "gallery", "community", "sponsorship"}
+APP_LAYOUTS = {"upcoming", "events", "tutorials", "previous", "gallery", "community", "sponsorship"}
 # GitHub-style alerts in the tutorial files: "> [!CAUTION]" and so on.
 ALERT = re.compile(r"^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*\n((?:>.*\n?)*)", re.M)
 

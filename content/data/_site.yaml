@@ -45,6 +45,7 @@ register:
 nav:
   - { id: upcoming,  label: "Upcoming",  path: "",           icon: cal }
   - { id: events,    label: "Events",    path: "events/",    icon: cup }
+  - { id: tutorials, label: "Tutorials", path: "tutorials/", icon: book }
   - { id: gallery,   label: "Gallery",   path: "gallery/",   icon: pic }
   - { id: community, label: "Community", path: "community/", icon: ppl }
 

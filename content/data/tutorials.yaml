@@ -1,0 +1,11 @@
+# =============================================================================
+#  Revolute: the tutorials (content/data/tutorials.yaml)
+# =============================================================================
+#  Renders to /tutorials/ (Tutorials in the bottom bar): the reBot setup
+#  steps, in one card that fits the screen. The steps themselves come from
+#  _tutorial.yaml and content/docs/.
+# =============================================================================
+
+layout: tutorials
+title: "Tutorials"
+description: "Set up a reBot Arm with LeRobot: installation, calibration, teleoperation, cameras, datasets, training, sim to real and visual grasping."
