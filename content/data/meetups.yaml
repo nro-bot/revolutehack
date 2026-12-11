@@ -16,9 +16,21 @@ title: "Friday Meetups"
 description: "Revolute's Friday meetups at Fab Hub Kendall, Cambridge: reBot Arms Workshops and Hackathon Planning nights, 6:00 PM."
 
 upcoming:
+  - title: "reBot Arms Workshop #4"
+    sub: "Hack robotics with the Star Arm and reBot arms"
+    date: 2026-12-11
+    when: "Fri, Dec. 11, 2026 · 4:30 PM"
+    where: "Fab Hub Kendall, Cambridge"
+    photo: "events/workshop-4.jpg"
+    alt: "A print of a reBot arm, for the fourth workshop"
+    luma:
+      url: "https://luma.com/6rb5ucpw"
+      embed: "https://luma.com/embed/event/evt-PjRqV5BQk3YzAkT/simple"
+      action: "Register on Luma"
+
+events:
   - title: "reBot Arms Workshop #3"
     sub: "Hack robotics with the Star Arm and reBot arms"
-    date: 2026-12-04
     when: "Fri, Dec. 4, 2026 · 6:00 PM"
     where: "Fab Hub Kendall, Cambridge"
     photo: "events/workshop-3.jpg"
@@ -26,9 +38,7 @@ upcoming:
     luma:
       url: "https://luma.com/db88bchk"
       embed: "https://luma.com/embed/event/evt-I6liEQ6KFwvg73y/simple"
-      action: "Register on Luma"
-
-events:
+      action: "Open on Luma"
   - title: "Fall Hackathon Planning"
     sub: "Planning the Thanksgivathon"
     when: "Fri, Nov. 13, 2026 · 6:00 PM"
