@@ -792,6 +792,22 @@ textarea {
 .cmedia video.contain {
   object-fit: contain;
 }
+/* Behind a poster shown whole: the same picture, enlarged and blurred, so the
+   space either side of it reads as more of the poster. */
+.cmedia img.fillbg {
+  inset: -32px;
+  width: auto;
+  height: auto;
+  filter: blur(22px);
+}
+/* The poster's own left and right edges fade into that backdrop. `--edge` is
+   where the poster starts, as a share of the frame; the build works it out. */
+.cmedia img.fillbg ~ img.contain,
+.cmedia img.fillbg ~ video.contain {
+  --edge: 0%;
+  -webkit-mask-image: linear-gradient(to right, transparent var(--edge), #000 calc(var(--edge) + 3%), #000 calc(100% - var(--edge) - 3%), transparent calc(100% - var(--edge)));
+  mask-image: linear-gradient(to right, transparent var(--edge), #000 calc(var(--edge) + 3%), #000 calc(100% - var(--edge) - 3%), transparent calc(100% - var(--edge)));
+}
 /* People who asked for less motion get the still underneath. */
 @media (prefers-reduced-motion: reduce) {
   .cmedia video {
@@ -1610,7 +1626,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-left: 14px;
+  min-height: 36px;
 }
 .g-nav .chip::before {
   display: none;
@@ -2110,12 +2126,11 @@ a.mini {
   height: 19px;
   stroke-width: 1.9;
 }
-/* A project's page: the Back link on the left, the buttons on the right. */
+/* A project's page: the social buttons on the right, above the picture. */
 .ptop {
   justify-self: stretch;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 /* A page with tabs, on a phone: the back button and the icons on the first
    row, the tabs on a second. The `brk` element is the line break. */

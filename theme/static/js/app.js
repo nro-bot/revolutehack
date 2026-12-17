@@ -386,16 +386,6 @@ for (const button of $$('[data-copy]')) {
   });
 }
 
-// The back button on a page leads one level up: an event's page to the
-// list of events, a project to its event, every other page to the homepage.
-// It is a plain link to that page, never the browser's history, so clicking
-// through a page's tabs first does not change where it goes. On the homepage
-// there is nowhere up to go, so it is dimmed.
-function syncBack() {
-  const onHome = document.body.classList.contains('home');
-  for (const back of $$('[data-back]')) back.setAttribute('aria-disabled', String(onHome));
-}
-
 // Camera settings in the tutorial's commands: the camera's Id and rotation
 // are fields that can be typed into. A value typed in one command carries
 // over to every other command that names the same camera, and is kept in
@@ -555,26 +545,19 @@ document.addEventListener('click', (event) => {
     event.preventDefault();
     show(link);
     if (!viewer.open) viewer.showModal();
-  } else if (link.hasAttribute('data-back') && link.getAttribute('aria-disabled') === 'true') {
-    event.preventDefault();
   }
 });
 
 addEventListener('hashchange', () => {
   syncTabs();
-  syncBack();
   pickClip();
 });
 // A page restored from the back/forward cache needs its state read again.
 addEventListener('pageshow', () => {
   syncTabs();
-  syncBack();
 });
 // A page the browser loaded ahead of time (when its link was pointed at) ran
 // this script before it was shown, when it had no history yet. Read the
 // history again once it is really on screen, and whenever it changes.
-document.addEventListener('prerenderingchange', syncBack);
-window.navigation?.addEventListener('currententrychange', syncBack);
 
 syncTabs();
-syncBack();
