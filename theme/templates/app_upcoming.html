@@ -4,20 +4,19 @@
    steps from content/data/_tutorial.yaml; the steps' pages sit side by side
    in the same card, and the address (#tutorial-<name>) says which one shows.
    app.js moves between them; without it the pages stack under the list. #}
-{# The card's picture. A poster shown whole (`fit: contain`) gets a blurred
-   copy of itself behind it, so the room either side on a wide screen looks
-   like more poster. With `photo.video:` (a short, silent, looping clip of the
-   poster) the clip plays over the still, which shows until it loads. #}
+{# The card's picture. A poster shown whole (`fit: contain`) gets a backdrop
+   made from its own edges (built by the plugin), so the room either side on
+   a wide screen carries the poster's edges on. With `photo.video:` (a short,
+   silent, looping clip of the poster) the clip plays over the still, which
+   shows until it loads. #}
 {% macro media() %}
 {%- set fit = ' class="contain"' if page.photo.fit == 'contain' else '' -%}
-{%- set edge = '' -%}
-{%- if page.photo.fit == 'contain' -%}
-<img class="fillbg" src="{{ SITEURL }}/images/{{ page.photo.src }}" alt="" aria-hidden="true" decoding="async">
-{%- set edge = ' style="--edge:' ~ ((100 - (page.photo.frac or 100)) / 2) ~ '%"' -%}
+{%- if page.photo.fill -%}
+<img class="fillbg" src="{{ SITEURL }}/images/{{ page.photo.fill }}" alt="" aria-hidden="true" decoding="async">
 {%- endif -%}
-<img{{ fit }}{{ edge }} src="{{ SITEURL }}/images/{{ page.photo.src }}" alt="{{ page.photo.alt|e }}" fetchpriority="high" decoding="async">
+<img{{ fit }} src="{{ SITEURL }}/images/{{ page.photo.src }}" alt="{{ page.photo.alt|e }}" fetchpriority="high" decoding="async">
 {%- if page.photo.video -%}
-<video{{ fit }}{{ edge }} src="{{ SITEURL }}/images/{{ page.photo.video }}" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+<video{{ fit }} src="{{ SITEURL }}/images/{{ page.photo.video }}" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
 {%- endif -%}
 {% endmacro %}
 {% block main %}
@@ -26,7 +25,7 @@
   {{ ui.subnav([('overview', 'Overview'), ('tutorial', 'Tutorial'), ('hardware', 'Hardware'), ('agenda', 'Agenda')]) }}
   {% endif %}
   <div class="one">
-    <div class="logo">{{ ui.mark() }}<b>{{ site.name|e }}</b>{{ ui.socials() }}</div>
+    <div class="top">{{ ui.brand() }}{{ ui.socials() }}</div>
 
     <section class="panel" id="overview" aria-label="Overview">
       <div class="card big lead">

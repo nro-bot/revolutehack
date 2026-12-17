@@ -39,6 +39,10 @@
    otherwise its embedded page, or its description if it has no embed. #}
 {% macro social_pop(s) %}{% if s.direct %}{% elif s.events %}data-pop="profile" data-profile="profile-{{ s.id }}" data-title="{{ s.handle|e }}"{% else %}{{ pop(s.handle, s.about, s.embed, s.action) }}{% endif %}{% endmacro %}
 
+{# The logo and the site's name: a link to the homepage, at the top left of
+   every page. #}
+{% macro brand() %}<a class="logo" href="{{ SITEURL }}/" aria-label="{{ site.name|e }}: home">{{ mark() }}<b>{{ site.name|e }}</b></a>{% endmacro %}
+
 {# The social accounts as a row of square buttons: shown at the top right of
    every page, beside the logo or the tabs. #}
 {% macro socials(label='Social media') %}
@@ -55,12 +59,14 @@
 {# The site's Register button, wherever it appears. #}
 {% macro register(class_name) %}<a class="{{ class_name }}" href="{{ site.register.url|e }}" target="_blank" rel="noopener" {{ pop(site.register.title, site.register.about, site.register.embed, site.register.action) }}>{{ site.register.label|e }}</a>{% endmacro %}
 
-{# The row at the top of a page: one tick box per tab, and the social icons.
-   `tabs` is a list of (id, label). Each id is the id of a panel on the page. #}
+{# The row at the top of a page: the logo, one tick box per tab, and the
+   social icons. `tabs` is a list of (id, label). Each id is the id of a
+   panel on the page. #}
 {% macro subnav(tabs, label='Sections', class_name='') %}
 <nav class="subnav{% if class_name %} {{ class_name }}{% endif %}{% if tabs %} tabbed{% endif %}" aria-label="{{ label }}">
+  {{ brand() }}
   {{ socials() }}
-  {# On a phone the tabs go on a second row, under the icons. #}
+  {# On a phone the tabs go on a second row, under the logo and the icons. #}
   {% if tabs %}<span class="brk" aria-hidden="true"></span>{% endif %}
   {% for id, text in tabs %}
   <a class="chip" href="#{{ id }}"{% if loop.first %} aria-current="true"{% endif %}>{{ text|e }}</a>

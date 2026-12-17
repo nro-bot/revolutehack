@@ -8,6 +8,7 @@
   <span class="anchor" id="all"></span>
   {% for t in page.tags %}<span class="anchor" id="{{ t.slug }}"></span>{% endfor %}
   {% if page.tags %}<style>{% for t in page.tags %}.gal:has(#{{ t.slug }}:target) .tile:not([data-tag="{{ t.slug }}"]) { display: none; }{% endfor %}</style>{% endif %}
+  <div class="top g-top">{{ ui.brand() }}{{ ui.socials() }}</div>
   <nav class="subnav g-nav" aria-label="Event">
     <span class="g-set">
       <a class="chip" href="#all" aria-current="true">All</a>
@@ -15,7 +16,6 @@
       <span class="bar" aria-hidden="true">|</span><a class="chip" href="#{{ t.slug }}">{{ t.label|e }}</a>
       {% endfor %}
     </span>
-    {{ ui.socials() }}
   </nav>
   <h1 class="vh">{{ page.title|e }}</h1>
   <div class="grid">

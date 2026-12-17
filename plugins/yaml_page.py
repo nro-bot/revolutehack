@@ -33,7 +33,7 @@ from urllib.parse import urlsplit
 
 import markdown
 import yaml
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 from pelican import signals
 from pelican.generators import Generator
 
@@ -64,6 +64,7 @@ class YamlPageGenerator(Generator):
         data_dir = os.path.join(self.path, "data")
         self.pages_data = []  # (output name, template name, page data)
         self.gallery_jobs = []
+        self.fill_jobs = []  # (poster path, output path): backdrops for posters shown whole
 
         def data_file(name):
             path = os.path.join(data_dir, name)
@@ -346,15 +347,16 @@ class YamlPageGenerator(Generator):
         if layout == "upcoming":
             for item in (data.get("hardware") or {}).get("items") or []:
                 self._add_youtube(item)
-            # A poster shown whole: how wide it is in the card's 16:10 frame, so
-            # the template can fade its edges into the blurred copy behind it.
+            # A poster shown whole gets a backdrop behind it: its own outermost
+            # strips, stretched and blurred, so the room either side of it on a
+            # wide screen carries on the poster's edges. Made at build time.
             photo = data.get("photo") or {}
             if photo.get("fit") == "contain" and photo.get("src"):
                 src = os.path.join(self.path, "images", str(photo["src"]))
                 if os.path.exists(src):
-                    with Image.open(src) as im:
-                        w, h = im.size
-                    photo["frac"] = round(min(1.0, (w / h) / 1.6) * 100, 2)
+                    stem, _ = os.path.splitext(str(photo["src"]))
+                    photo["fill"] = stem + "-fill.jpg"
+                    self.fill_jobs.append((src, photo["fill"]))
             # The tracks under the agenda: Markdown files in content/tracks/.
             tracks_dir = os.path.join(self.path, "tracks")
             files = (data.get("tracks") or {}).get("files") or []
@@ -543,6 +545,34 @@ class YamlPageGenerator(Generator):
 
         return sorted(items, key=rank)  # stable: the rest keep filename order
 
+    def _write_fill_files(self):
+        """The backdrop for a poster shown whole, in the card's 16:10 frame.
+
+        Only the poster's outer 4% on each side goes into it, as that edge's
+        colour row by row, spread across that half and softened, so nothing
+        from the middle of the poster (the picture itself, a caption) shows up
+        beside it: just the edge's tone, carried outwards."""
+        for src, rel in self.fill_jobs:
+            dest = os.path.join(self.output_path, "images", *rel.split("/"))
+            if os.path.exists(dest) and os.path.getmtime(dest) >= os.path.getmtime(src):
+                continue
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            with Image.open(src) as im:
+                im = ImageOps.exif_transpose(im).convert("RGB")
+                w, h = im.size
+                strip = max(1, round(w * 0.04))
+                out_w, out_h = 800, 500
+                half = out_w // 2
+                fill = Image.new("RGB", (out_w, out_h))
+                # Each strip collapses to one column (its colour, row by row), so
+                # the backdrop only changes from top to bottom: no seams or bands.
+                left = im.crop((0, 0, strip, h)).resize((1, out_h), Image.BOX).resize((half, out_h), Image.NEAREST)
+                right = im.crop((w - strip, 0, w, h)).resize((1, out_h), Image.BOX).resize((half, out_h), Image.NEAREST)
+                fill.paste(left, (0, 0))
+                fill.paste(right, (half, 0))
+                fill = fill.filter(ImageFilter.GaussianBlur(30))
+                fill.save(dest, "JPEG", quality=80, optimize=True)
+
     def _write_gallery_files(self):
         for src, rel, max_px in self.gallery_jobs:
             dest = os.path.join(self.output_path, "images", *rel.split("/"))
@@ -574,6 +604,7 @@ class YamlPageGenerator(Generator):
 
     def generate_output(self, writer):
         self._write_gallery_files()
+        self._write_fill_files()
         self.site["asset_v"] = self._asset_versions()
         for output_name, template, data in self.pages_data:
             writer.write_file(
