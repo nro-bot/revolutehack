@@ -9,7 +9,6 @@
   {% for t in page.tags %}<span class="anchor" id="{{ t.slug }}"></span>{% endfor %}
   {% if page.tags %}<style>{% for t in page.tags %}.gal:has(#{{ t.slug }}:target) .tile:not([data-tag="{{ t.slug }}"]) { display: none; }{% endfor %}</style>{% endif %}
   <nav class="subnav g-nav" aria-label="Event">
-    <a class="backb sq" href="{{ SITEURL }}/" data-back aria-label="Back">{{ ui.icon('left') }}</a>
     <span class="g-set">
       <a class="chip" href="#all" aria-current="true">All</a>
       {% for t in page.tags %}

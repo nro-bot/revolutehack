@@ -5,9 +5,8 @@
 {% block main %}
 <div class="sheet panels">
   <header class="evhead">
-    <a class="backb sq" href="{{ SITEURL }}/{{ page.back or '' }}" data-back aria-label="Back">{{ ui.icon('left') }}</a>
     {{ ui.socials() }}
-    {# On a phone the name goes on a second row, under the back button and the icons. #}
+    {# On a phone the name goes on a second row, under the icons. #}
     <span class="brk" aria-hidden="true"></span>
     {# The event's name opens its Luma page: `luma:`, or the first link with an embed. #}
     {% set luma = page.luma or (page.links|selectattr('embed')|first) %}

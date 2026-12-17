@@ -346,6 +346,15 @@ class YamlPageGenerator(Generator):
         if layout == "upcoming":
             for item in (data.get("hardware") or {}).get("items") or []:
                 self._add_youtube(item)
+            # A poster shown whole: how wide it is in the card's 16:10 frame, so
+            # the template can fade its edges into the blurred copy behind it.
+            photo = data.get("photo") or {}
+            if photo.get("fit") == "contain" and photo.get("src"):
+                src = os.path.join(self.path, "images", str(photo["src"]))
+                if os.path.exists(src):
+                    with Image.open(src) as im:
+                        w, h = im.size
+                    photo["frac"] = round(min(1.0, (w / h) / 1.6) * 100, 2)
             # The tracks under the agenda: Markdown files in content/tracks/.
             tracks_dir = os.path.join(self.path, "tracks")
             files = (data.get("tracks") or {}).get("files") or []
