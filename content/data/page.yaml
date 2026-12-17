@@ -18,6 +18,7 @@ og_image: "app/workshop-5.jpg"
 kicker: "Next up"
 photo:
   src: "app/workshop-5.jpg"          # a file in content/images/
+  video: "app/workshop-5.mp4"        # optional: a silent looping clip of the poster, played over the still
   alt: "A print of a reBot arm: Dec. 18, Fab Hub Kendall"
   fit: contain                       # show the whole picture; a photo is cropped to fill instead
   bg: "#2b2b2b"                      # the colour around it

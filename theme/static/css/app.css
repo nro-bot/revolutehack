@@ -766,7 +766,8 @@ textarea {
   overflow: hidden;
   background: var(--ink);
 }
-.cmedia img {
+.cmedia img,
+.cmedia video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -787,8 +788,15 @@ textarea {
   border: 0;
 }
 /* A poster rather than a photo: shown whole, on the colour the page sets. */
-.cmedia img.contain {
+.cmedia img.contain,
+.cmedia video.contain {
   object-fit: contain;
+}
+/* People who asked for less motion get the still underneath. */
+@media (prefers-reduced-motion: reduce) {
+  .cmedia video {
+    display: none;
+  }
 }
 
 .chrow {
