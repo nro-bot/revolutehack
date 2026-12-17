@@ -21,9 +21,14 @@
 <div class="sheet">
   <header class="evhead">
     <div class="top">{{ ui.brand() }}{{ ui.socials() }}</div>
+    {# `no_title: true` keeps the page's name out of sight (it stays for screen readers). #}
+    {% if page.no_title %}
+    <h1 class="vh">{{ page.title|e }}</h1>
+    {% else %}
     <div>
       <h1>{{ page.title|e }}</h1>
     </div>
+    {% endif %}
   </header>
   {% if page.upcoming %}
   <section class="sec">

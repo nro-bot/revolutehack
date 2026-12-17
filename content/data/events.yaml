@@ -13,6 +13,7 @@
 
 layout: events
 title: "Events"
+no_title: true          # the name is not shown: the logo row, then the lists
 description: "Revolute's past hackathons: the entries, agendas, photos and event pages."
 
 upcoming:
