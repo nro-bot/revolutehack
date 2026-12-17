@@ -179,6 +179,32 @@ textarea {
 
 /* ---- 3. Page shell --------------------------------------------------------- */
 
+/* The Discord button: pinned to the top right corner of the screen on every
+   page, drawn like the social icons above the bottom bar. */
+.corner {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top, 0px));
+  right: max(8px, env(safe-area-inset-right, 0px));
+  z-index: 7;
+  display: grid;
+  place-content: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+}
+.corner:active {
+  translate: 2px 2px;
+  box-shadow: none;
+}
+.corner .icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.9;
+}
+
 .app {
   position: relative;
   min-height: 100dvh;
@@ -210,7 +236,8 @@ textarea {
   align-items: center;
   gap: 3px;
   margin: 0 calc(var(--gut) * -1);
-  padding: max(6px, env(safe-area-inset-top, 0px)) var(--gut) 6px;
+  /* Extra room on the right, clear of the Discord button in the corner. */
+  padding: max(6px, env(safe-area-inset-top, 0px)) calc(var(--gut) + 40px) 6px var(--gut);
   background: var(--paper);
   border-bottom: 3px solid var(--ink);
 }
@@ -705,6 +732,8 @@ textarea {
 }
 .logo .tagline {
   margin-left: auto;
+  /* Clear of the Discord button in the corner. */
+  padding-right: 40px;
   font-weight: 700;
   font-size: 11px;
   line-height: 1.25;
@@ -2668,7 +2697,7 @@ a.mini {
   .subnav {
     justify-content: flex-start;
     gap: 28px;
-    padding: 12px var(--gut);
+    padding: 12px calc(var(--gut) + 40px) 12px var(--gut);
   }
   .code pre {
     font-size: 13.5px;

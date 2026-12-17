@@ -44,6 +44,9 @@
 <body class="page-{{ page.layout }}{% if page.is_home %} home{% endif %}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="app">
+  {% if site.discord %}
+  <a class="corner" href="{{ site.discord.url|e }}" target="_blank" rel="noopener" aria-label="{{ site.discord.label|e }}" title="{{ site.discord.label|e }}">{{ ui.icon('discord') }}</a>
+  {% endif %}
   <main class="pg" id="main">
 {% block main %}{% endblock %}
   </main>
