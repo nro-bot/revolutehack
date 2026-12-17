@@ -11,20 +11,20 @@
 layout: upcoming
 coming_soon: true       # one card, no tabs
 register: true          # the Register button, to the event in _site.yaml
-title: "reBot Arms Workshop #4"
-description: "Revolute reBot Arms Workshop #4: hack robotics with the Star Arm 102-LD and reBot arms. Friday, Dec. 11, 2026, 4:30 PM at Fab Hub Kendall, Cambridge. Free."
-og_image: "app/workshop-4.jpg"
+title: "reBot Arms Workshop #5"
+description: "Revolute reBot Arms Workshop #5: hack robotics with the Star Arm 102-LD and reBot arms. Friday, Dec. 18, 2026, 4:30 PM at Fab Hub Kendall, Cambridge. Free."
+og_image: "app/workshop-5.jpg"
 
 kicker: "Next up"
 photo:
-  src: "app/workshop-4.jpg"          # a file in content/images/
-  alt: "A print of a reBot arm: Dec. 11, Fab Hub Kendall"
+  src: "app/workshop-5.jpg"          # a file in content/images/
+  alt: "A print of a reBot arm: Dec. 18, Fab Hub Kendall"
   fit: contain                       # show the whole picture; a photo is cropped to fill instead
   bg: "#2b2b2b"                      # the colour around it
 
 facts:
   - label: "When"
-    value: "Fri, Dec. 11 · 4:30–7:00 PM"
+    value: "Fri, Dec. 18 · 4:30–7:00 PM"
   - label: "Where"
     value: "FabHub Kendall"
     map:
