@@ -43,6 +43,11 @@ events:
   - date: 2026-12-11
     title: "Revolute reBot Arms Workshop #4"
     host: "Revolute, at Fab Hub Kendall · 4:30 PM"
+    url: "https://luma.com/6rb5ucpw"
+    embed: "https://luma.com/embed/event/evt-PjRqV5BQk3YzAkT/simple"
+  - date: 2026-12-18
+    title: "Revolute reBot Arms Workshop #5"
+    host: "Revolute, at Fab Hub Kendall · 4:30 PM"
     register: true
   - date: 2026-12-10
     title: "Addisu Taddese: Robotics in the Real World"

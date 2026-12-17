@@ -4,23 +4,31 @@
    steps from content/data/_tutorial.yaml; the steps' pages sit side by side
    in the same card, and the address (#tutorial-<name>) says which one shows.
    app.js moves between them; without it the pages stack under the list. #}
+{# The card's picture. With `photo.video:` (a short, silent, looping clip of
+   the poster) the clip plays over the still, which shows until it loads. #}
+{% macro media() %}
+{%- set fit = ' class="contain"' if page.photo.fit == 'contain' else '' -%}
+<img{{ fit }} src="{{ SITEURL }}/images/{{ page.photo.src }}" alt="{{ page.photo.alt|e }}" fetchpriority="high" decoding="async">
+{%- if page.photo.video -%}
+<video{{ fit }} src="{{ SITEURL }}/images/{{ page.photo.video }}" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+{%- endif -%}
+{% endmacro %}
 {% block main %}
 <div class="sheet panels fit">
   {% if not page.coming_soon %}
   {{ ui.subnav([('overview', 'Overview'), ('tutorial', 'Tutorial'), ('hardware', 'Hardware'), ('agenda', 'Agenda')]) }}
   {% endif %}
   <div class="one">
-    <div class="logo">{{ ui.mark() }}<b>{{ site.name|e }}</b><span class="tagline">{{ site.tagline|map('e')|join('<br>') }}</span></div>
+    <div class="logo">{{ ui.mark() }}<b>{{ site.name|e }}</b>{{ ui.socials() }}</div>
 
     <section class="panel" id="overview" aria-label="Overview">
       <div class="card big lead">
-        {% set fit = ' class="contain"' if page.photo.fit == 'contain' else '' %}
         {% set bg = (' style="background:' ~ page.photo.bg ~ '"') if page.photo.bg else '' %}
         {% if page.past or (page.coming_soon and not page.register) %}
-        <div class="cmedia"{{ bg }}><img{{ fit }} src="{{ SITEURL }}/images/{{ page.photo.src }}" alt="{{ page.photo.alt|e }}" fetchpriority="high" decoding="async"></div>
+        <div class="cmedia"{{ bg }}>{{ media() }}</div>
         {% else %}
         {# The photo opens the Register popup, like the button under it. #}
-        <a class="cmedia" href="{{ site.register.url|e }}" target="_blank" rel="noopener"{{ bg }} {{ ui.pop(site.register.title, site.register.about, site.register.embed, site.register.action) }}><img{{ fit }} src="{{ SITEURL }}/images/{{ page.photo.src }}" alt="{{ page.photo.alt|e }}" fetchpriority="high" decoding="async"><span class="vh">{{ site.register.label|e }}</span></a>
+        <a class="cmedia" href="{{ site.register.url|e }}" target="_blank" rel="noopener"{{ bg }} {{ ui.pop(site.register.title, site.register.about, site.register.embed, site.register.action) }}>{{ media() }}<span class="vh">{{ site.register.label|e }}</span></a>
         {% endif %}
         {% if page.kicker %}<p class="kick">{{ page.kicker|e }}</p>{% endif %}
         <h1 class="ev">{{ page.title|e }}</h1>

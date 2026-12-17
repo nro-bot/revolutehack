@@ -16,16 +16,16 @@ title: "Events"
 description: "Revolute's past hackathons: the entries, agendas, photos and event pages."
 
 upcoming:
-  - title: "reBot Arms Workshop #4"
+  - title: "reBot Arms Workshop #5"
     sub: "Hack robotics with the Star Arm and reBot arms"
-    date: 2026-12-11
-    when: "Fri, Dec. 11, 2026 · 4:30 PM"
+    date: 2026-12-18
+    when: "Fri, Dec. 18, 2026 · 4:30 PM"
     where: "Fab Hub Kendall, Cambridge"
-    photo: "events/workshop-4.jpg"
-    alt: "A print of a reBot arm, for the fourth workshop"
+    photo: "events/workshop-5.jpg"
+    alt: "A print of a reBot arm, for the fifth workshop"
     luma:
-      url: "https://luma.com/6rb5ucpw"
-      embed: "https://luma.com/embed/event/evt-PjRqV5BQk3YzAkT/simple"
+      url: "https://luma.com/xudo4p7r"
+      embed: "https://luma.com/embed/event/evt-PYN7xNyeEg80OVw/simple"
       action: "Register on Luma"
 
 events:

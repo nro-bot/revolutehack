@@ -70,7 +70,7 @@
 
   /* Side gutter, and the room the bottom bar and social icons take up. */
   --gut: 20px;
-  --chrome: 132px;
+  --chrome: 86px;
 
   color-scheme: light;
 }
@@ -178,6 +178,7 @@ textarea {
 }
 
 /* ---- 3. Page shell --------------------------------------------------------- */
+
 
 .app {
   position: relative;
@@ -765,7 +766,8 @@ textarea {
   overflow: hidden;
   background: var(--ink);
 }
-.cmedia img {
+.cmedia img,
+.cmedia video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -786,8 +788,15 @@ textarea {
   border: 0;
 }
 /* A poster rather than a photo: shown whole, on the colour the page sets. */
-.cmedia img.contain {
+.cmedia img.contain,
+.cmedia video.contain {
   object-fit: contain;
+}
+/* People who asked for less motion get the still underneath. */
+@media (prefers-reduced-motion: reduce) {
+  .cmedia video {
+    display: none;
+  }
 }
 
 .chrow {
@@ -2072,20 +2081,17 @@ a.mini {
   box-shadow: 1px 1px 0 var(--ink);
 }
 
-.foot {
-  position: sticky;
-  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-  z-index: 6;
-  align-self: center;
+/* The social accounts: a row of square buttons at the top right of every
+   page, beside the logo on the homepage and at the end of the tab row or
+   the event's header elsewhere. */
+.socials {
   display: flex;
-  justify-content: center;
   align-items: center;
   gap: 8px;
-  margin: 10px 0 0;
-  pointer-events: none;
+  margin-left: auto;
+  padding-right: 2px;
 }
-.foot > a {
-  pointer-events: auto;
+.socials > a {
   display: grid;
   place-content: center;
   width: 36px;
@@ -2095,14 +2101,42 @@ a.mini {
   box-shadow: 2px 2px 0 var(--ink);
   color: var(--ink);
 }
-.foot > a:active {
+.socials > a:active {
   translate: 2px 2px;
   box-shadow: none;
 }
-.foot .icon {
+.socials .icon {
   width: 19px;
   height: 19px;
   stroke-width: 1.9;
+}
+/* A project's page: the Back link on the left, the buttons on the right. */
+.ptop {
+  justify-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* A page with tabs, on a phone: the back button and the icons on the first
+   row, the tabs on a second. The `brk` element is the line break. */
+.subnav.tabbed,
+.evhead {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+.brk {
+  flex-basis: 100%;
+  height: 0;
+}
+@media (min-width: 700px) {
+  /* Wide enough for one row: back, the tabs or the name, then the icons. */
+  .brk {
+    display: none;
+  }
+  .subnav .socials,
+  .evhead .socials {
+    order: 1;
+  }
 }
 
 /* ---- 11. Popups ------------------------------------------------------------ */
@@ -2506,7 +2540,7 @@ a.mini {
 @media (hover: hover) {
   .tab,
   .reg,
-  .foot > a,
+  .socials > a,
   .chip,
   .backb,
   .win {
@@ -2521,7 +2555,7 @@ a.mini {
     rotate: 2deg;
   }
   .tab:hover .icon,
-  .foot > a:hover .icon {
+  .socials > a:hover .icon {
     animation: pivot 0.45s ease-out;
   }
   .reg:hover:not(:active) {
@@ -2571,16 +2605,16 @@ a.mini {
     background: var(--hi);
     color: var(--ink);
   }
-  .foot > a {
+  .socials > a {
     transform-origin: 50% 100%;
   }
-  .foot > a:hover:not(:active) {
+  .socials > a:hover:not(:active) {
     translate: 0 -4px;
     rotate: -9deg;
     box-shadow: 3px 6px 0 var(--ink);
     background: var(--hi);
   }
-  .foot > a:nth-child(even):hover:not(:active) {
+  .socials > a:nth-child(even):hover:not(:active) {
     rotate: 9deg;
   }
 }
@@ -2614,9 +2648,6 @@ a.mini {
   .dock {
     view-transition-name: dock;
   }
-  .foot {
-    view-transition-name: social;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2638,7 +2669,7 @@ a.mini {
 @media (min-width: 700px) {
   :root {
     --gut: 40px;
-    --chrome: 168px; /* the sheet's top margin, the social icons, the bar */
+    --chrome: 122px; /* the sheet's top margin and the bar */
   }
   .app {
     background: var(--desk);
@@ -2770,10 +2801,6 @@ a.mini {
     bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     gap: 12px;
     margin-bottom: 24px;
-  }
-  .foot {
-    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
-    gap: 10px;
   }
 
   .pop {
