@@ -10,7 +10,7 @@
   {{ ui.subnav([('overview', 'Overview'), ('tutorial', 'Tutorial'), ('hardware', 'Hardware'), ('agenda', 'Agenda')]) }}
   {% endif %}
   <div class="one">
-    <div class="logo">{{ ui.mark() }}<b>{{ site.name|e }}</b><span class="tagline">{{ site.tagline|map('e')|join('<br>') }}</span></div>
+    <div class="logo">{{ ui.mark() }}<b>{{ site.name|e }}</b>{{ ui.socials() }}</div>
 
     <section class="panel" id="overview" aria-label="Overview">
       <div class="card big lead">

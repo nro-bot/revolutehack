@@ -1,7 +1,7 @@
 {% import "app_macros.html" as ui with context %}
 {# =============================================================================
-   The shell every app page shares: head, the page itself, the social icons,
-   the bottom bar, and the two popups. Pages fill in `main`.
+   The shell every app page shares: head, the page itself, the bottom bar,
+   and the two popups. The social icons sit at the top right of each page. Pages fill in `main`.
    ============================================================================= #}
 {% set path = page.url_path if page.url_path is defined else ('' if page.is_home else page.slug ~ '/') %}
 {% set current = page.nav or ('events' if page.layout == 'project' else page.layout) %}
@@ -44,19 +44,10 @@
 <body class="page-{{ page.layout }}{% if page.is_home %} home{% endif %}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="app">
-  {% if site.discord %}
-  <a class="corner" href="{{ site.discord.url|e }}" target="_blank" rel="noopener" aria-label="{{ site.discord.label|e }}" title="{{ site.discord.label|e }}">{{ ui.icon('discord') }}</a>
-  {% endif %}
   <main class="pg" id="main">
 {% block main %}{% endblock %}
   </main>
 
-  <footer class="foot" aria-label="Social media">
-    {% for s in site.social %}
-    <a href="{{ s.url|e }}" target="_blank" rel="noopener" {{ ui.social_pop(s) }} aria-label="{{ s.label|e }}" title="{{ s.label|e }}">{{ ui.icon(s.icon) }}</a>
-    {% endfor %}
-    <a href="mailto:{{ site.email|e }}" data-pop="email" aria-label="Email" title="Email">{{ ui.icon('mail') }}</a>
-  </footer>
 
   <nav class="dock" aria-label="Pages">
     {% for n in site.nav %}

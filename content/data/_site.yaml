@@ -49,11 +49,6 @@ nav:
   - { id: gallery,   label: "Gallery",   path: "gallery/",   icon: pic }
   - { id: community, label: "Community", path: "community/", icon: ppl }
 
-# The Discord button in the top right corner of every page.
-discord:
-  label: "Join the Discord"
-  url: "https://discord.gg/5xCXuTBCM"
-
 # Social accounts: the small icons above the bottom bar on every page, and
 # the list on the Community page. Each opens in a popup with a button to the
 # real page. `embed` is optional: the address that account offers for showing
@@ -61,6 +56,15 @@ discord:
 # `action` is the label of the button to the real page: leave it out for no
 # button. An account with an `events:` list shows those events instead.
 social:
+  # `direct: true`: the link opens the real page, with no popup.
+  - id: discord
+    label: "Discord"
+    handle: "Revolute"
+    icon: discord
+    url: "https://discord.gg/5xCXuTBCM"
+    about: "Where the community talks between events."
+    verb: "Join"
+    direct: true
   - id: instagram
     label: "Instagram"
     handle: "@revolutehack"

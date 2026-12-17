@@ -3,7 +3,10 @@
 {% block main %}
 {% set p = page.project %}
 <article class="proj">
-  <a class="backb" href="{{ SITEURL }}/{{ p.event_page }}{% if not p.place %}#entries{% endif %}" data-back>{{ ui.icon('left') }}<span>Back</span></a>
+  <div class="ptop">
+    <a class="backb" href="{{ SITEURL }}/{{ p.event_page }}{% if not p.place %}#entries{% endif %}" data-back>{{ ui.icon('left') }}<span>Back</span></a>
+    {{ ui.socials() }}
+  </div>
   {% if p.youtube %}
   {# The demo video, playing on its own (muted: browsers allow nothing else unasked). #}
   <div class="hero yt" data-vt="project-{{ p.slug }}">

@@ -37,7 +37,17 @@
 
 {# Opens a social account's popup: the list of its events if it lists any,
    otherwise its embedded page, or its description if it has no embed. #}
-{% macro social_pop(s) %}{% if s.events %}data-pop="profile" data-profile="profile-{{ s.id }}" data-title="{{ s.handle|e }}"{% else %}{{ pop(s.handle, s.about, s.embed, s.action) }}{% endif %}{% endmacro %}
+{% macro social_pop(s) %}{% if s.direct %}{% elif s.events %}data-pop="profile" data-profile="profile-{{ s.id }}" data-title="{{ s.handle|e }}"{% else %}{{ pop(s.handle, s.about, s.embed, s.action) }}{% endif %}{% endmacro %}
+
+{# The social accounts as a row of square buttons: shown at the top right of
+   every page, beside the logo or the tabs. #}
+{% macro socials(label='Social media') %}
+<span class="socials" role="group" aria-label="{{ label }}">
+  {%- for s in site.social %}
+  <a href="{{ s.url|e }}" target="_blank" rel="noopener" {{ social_pop(s) }} aria-label="{{ s.label|e }}" title="{{ s.label|e }}">{{ icon(s.icon) }}</a>
+  {%- endfor %}
+</span>
+{% endmacro %}
 
 {# A link that opens a place's map in a popup. `m` is a `map:` block. #}
 {% macro map_link(m, text, label='') %}<a href="{{ m.url|e }}" target="_blank" rel="noopener" data-view="map" data-embed="{{ m.embed|e }}"{% if m.apple_url %} data-apple="{{ m.apple_url|e }}"{% endif %} data-title="{{ m.title|e }}" data-address="{{ m.address|e }}" data-cap="{{ (m.title ~ ', ' ~ m.address)|e }}"{% if label %} aria-label="{{ label|e }}"{% endif %}>{{ text|e }}</a>{% endmacro %}
@@ -48,8 +58,11 @@
 {# The row at the top of a page: a back button, then one tick box per tab.
    `tabs` is a list of (id, label). Each id is the id of a panel on the page. #}
 {% macro subnav(tabs, label='Sections', class_name='') %}
-<nav class="subnav{% if class_name %} {{ class_name }}{% endif %}" aria-label="{{ label }}">
+<nav class="subnav{% if class_name %} {{ class_name }}{% endif %}{% if tabs %} tabbed{% endif %}" aria-label="{{ label }}">
   <a class="backb sq" href="{{ SITEURL }}/{{ page.back or '' }}" data-back aria-label="Back">{{ icon('left') }}</a>
+  {{ socials() }}
+  {# On a phone the tabs go on a second row, under the back button and the icons. #}
+  {% if tabs %}<span class="brk" aria-hidden="true"></span>{% endif %}
   {% for id, text in tabs %}
   <a class="chip" href="#{{ id }}"{% if loop.first %} aria-current="true"{% endif %}>{{ text|e }}</a>
   {% endfor %}
