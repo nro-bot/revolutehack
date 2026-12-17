@@ -25,7 +25,8 @@
   {{ ui.subnav([('overview', 'Overview'), ('tutorial', 'Tutorial'), ('hardware', 'Hardware'), ('agenda', 'Agenda')]) }}
   {% endif %}
   <div class="one">
-    <div class="top">{{ ui.brand() }}{{ ui.socials() }}</div>
+    {# With tabs, the tab row above carries the logo and the icons. #}
+    {% if page.coming_soon %}<div class="top">{{ ui.brand() }}{{ ui.socials() }}</div>{% endif %}
 
     <section class="panel" id="overview" aria-label="Overview">
       <div class="card big lead">
