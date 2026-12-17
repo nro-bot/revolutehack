@@ -3,7 +3,7 @@
 {% block main %}
 {% set p = page.project %}
 <article class="proj">
-  <div class="ptop">{{ ui.socials() }}</div>
+  <div class="top">{{ ui.brand() }}{{ ui.socials() }}</div>
   {% if p.youtube %}
   {# The demo video, playing on its own (muted: browsers allow nothing else unasked). #}
   <div class="hero yt" data-vt="project-{{ p.slug }}">

@@ -34,9 +34,6 @@ facts:
       embed: "https://www.google.com/maps?q=FabLab%20Kendall%2C%20325%20Main%20St%2C%20Cambridge%2C%20MA%2002142&z=16&output=embed"
       url: "https://www.google.com/maps/search/?api=1&query=FabLab+Kendall%2C+325+Main+St%2C+Cambridge%2C+MA+02142"
       apple_url: "https://maps.apple.com/?q=FabLab+Kendall&address=325+Main+St%2C+Cambridge%2C+MA+02142"
-  - label: "What"
-    value: "Build with the Star Arm 102-LD and the reBot Arm B601-RS."
-    wide: true
 
 hardware:
   title: "What you get"
